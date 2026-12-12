@@ -1,13 +1,15 @@
 # grana
 
 A Deno CLI to interact with the Denarii API. Supports login, interactive
-management of transfers, operations, groups, and categories, and bulk creation
-of operations from a JSON file.
+management of transfers, operations, groups, and categories, and a pipeline for
+turning bank notification screenshots into operations.
 
 ## Requirements
 
 - [Deno](https://deno.com/) 2.x
 - A running Denarii server
+- `tesseract` (only for `operations ocr`):
+  `sudo zypper install tesseract-ocr tesseract-ocr-traineddata-english`
 
 ## Setup
 
@@ -156,6 +158,137 @@ Fields:
 - `atTimezone` — optional IANA name, defaults to the machine timezone.
 - `operationID` — optional UUID. One is generated when it is absent; supplying
   it makes a re-run idempotent (the server rejects a duplicate ID).
+
+---
+
+### OCR screenshots into notifications
+
+```bash
+deno task operations ocr ~/Downloads/screenshots ~/Downloads/one-shot.png
+```
+
+Runs `tesseract` over every image (files and/or directories) and writes the
+notifications it recognises to `notifications.txt`. Options:
+
+- `-o`, `--out <file>` — output path, defaults to `notifications.txt`
+- `--raw` — write the raw OCR text instead of the parsed notifications
+
+Each file looks like this (tab-separated, one notification per line):
+
+```
+# at	kind	amount	cardFinal	recipient
+2026-12-10T16:48	debit	-4000		DODA EXPRESS
+2026-12-09T06:05	credit	-5190	5723	NETFLIX.COM
+2026-12-04T18:01	pixOut	-100000		Lorena Maria Barbalho Padrao
+```
+
+`at` is local wall-clock time, `kind` is `credit`, `debit`, `pixIn` or `pixOut`,
+`amount` is signed cents (`pixIn` positive), and `cardFinal` is the last four
+digits the notification mentions.
+
+Recognised: credit purchases (`Compra no crédito`, with the card final), debit
+purchases, `Pix enviado`, `Pix recebido`. Boletos are never operations, so they
+are skipped with a warning. The same notification captured twice (overlapping
+screenshots) is kept once, and a notification cut in half at the bottom of a
+screenshot is dropped when a later screenshot shows it whole. Fix any OCR slip
+in `notifications.txt` before the next step — the file is the input, not the
+images.
+
+---
+
+### Prepare operations from notifications
+
+```bash
+deno task operations prepare notifications.txt --rules merchant-rules.json \
+  --reference ops-2026-11.json --reference ops-2026-12.json --out considered-ops
+```
+
+Turns `notifications.txt` into two files:
+
+- `considered-ops.csv` — one aligned row per operation, with `comments` and
+  `flags` prefilled and an empty `your_comment` column for you to review
+- `considered-ops.json` — the payloads, ready for `operations create`
+
+Options:
+
+- `-r`, `--rules <file>` — required, the merchant rules (see below)
+- `--reference <file>` — operations already recorded, repeatable; pass the last
+  months' exports so nothing is created twice
+- `--reference-month <YYYY-MM>` — fetch that month from the API instead (same
+  code as `operations fetch`)
+- `-o`, `--out <prefix>` — writes `<prefix>.csv` and `<prefix>.json`, defaults
+  to `considered-ops`
+
+What it decides, in order:
+
+1. **Already recorded?** same amount and within one day of an existing operation
+   (compared in that operation's `atTimezone`) — dropped and reported
+2. **Installment?** same amount as an existing `X/n.` operation one month
+   earlier — the comment gets the next number, `X+1/n.`, keeping the rule's
+   comment after it
+3. **Which account?** the rule's account, else the card final (credit), else
+   `accounts.cash` for debit and Pix
+4. **Which category and comment?** the first matching rule, else a `fixed`
+   entry, else `defaultCategory` with the merchant as the comment
+5. **Worth a second look?** unresolved merchants, `review` hints on a rule, and
+   an unmapped card final are listed as flags at the end
+
+It also reports `fixed` entries that never appeared in the notifications for a
+month they were expected in — the "did Netflix get charged this month?" check.
+Nothing is sent by this command; review the CSV, then run `operations create`.
+
+#### Rules file
+
+```json
+{
+  "accounts": {
+    "cards": { "1807": "MasterCard Inter" },
+    "cash": "Inter",
+    "credit": "MasterCard Inter"
+  },
+  "defaultCategory": "Limbo/Não identificado",
+  "skipKinds": ["pixIn"],
+  "rules": [
+    {
+      "category": "Comida/Jantar",
+      "comments": "",
+      "pattern": "IFOODCOM",
+      "review": "meal? almoço/jantar/pizza"
+    },
+    { "category": "Tabaco/Cigarros", "comments": "Doda.", "pattern": "DODA" }
+  ],
+  "fixed": [
+    { "category": "Serviços/Netflix", "day": 24, "pattern": "NETFLIX" }
+  ]
+}
+```
+
+- `accounts.cash` / `accounts.credit` — required; `accounts.cards` maps a card
+  final to an account
+- `rules` — first match wins, so put the specific patterns first. `pattern` is
+  matched case- and accent-insensitively against the notification's recipient,
+  which is what makes it survive OCR (`Sorveteria Cairú` vs `SORVETERIA CAIRU`)
+- `review` — an optional flag raised on every match, for merchants whose
+  category varies (which meal was that iFood order?)
+- `fixed` — expected recurring charges: `day` is the day of month it usually
+  lands on, `category` is optional, and the day is used for the never-seen check
+  (a ±3 day window)
+- `skipKinds` — notification kinds that never become operations, e.g. `pixIn`.
+  Money received back from a person is not an operation: the original outgoing
+  operation is commented and deleted instead
+
+---
+
+### Fetch a month of operations
+
+```bash
+deno task operations fetch 2026-11 -o ops-2026-11.json
+```
+
+Writes every operation of a calendar month (local time) as JSON — the format
+`prepare --reference` reads. Prints to stdout when `--out` is omitted. The same
+call is exported as `getMonthOperations` in `src/lib/api.ts`, so other commands
+can fetch a month without shelling out.
 
 ---
 

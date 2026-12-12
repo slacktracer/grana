@@ -1,0 +1,86 @@
+import { Command } from "@cliffy/command";
+import * as p from "@clack/prompts";
+
+import {
+  formatNotifications,
+  parseNotifications,
+} from "../../lib/notifications.ts";
+import { expandTargets, hasTesseract, ocrImages } from "../../lib/ocr.ts";
+
+export const ocrOperationsCommand = new Command()
+  .description("OCR screenshots of bank notifications into notifications.txt.")
+  .arguments("<targets...:string>")
+  .option("-o, --out <file:string>", "Output file.", {
+    default: "notifications.txt",
+  })
+  .option(
+    "--raw",
+    "Write the raw OCR text instead of the parsed notifications.",
+  )
+  .action(async ({ out, raw }, ...targets: string[]) => {
+    p.intro("operations ocr");
+
+    if (!(await hasTesseract())) {
+      p.outro(
+        "tesseract not found. Install it first:\n" +
+          "  sudo zypper install tesseract-ocr tesseract-ocr-traineddata-english",
+      );
+
+      Deno.exit(1);
+    }
+
+    let paths: string[];
+
+    try {
+      paths = await expandTargets({ targets });
+    } catch (error) {
+      p.outro((error as Error).message);
+
+      Deno.exit(1);
+    }
+
+    if (paths.length === 0) {
+      p.outro("No images found.");
+
+      return;
+    }
+
+    p.log.message(`\n${paths.length} image(s):\n`);
+
+    for (const path of paths) p.log.message(`  ${path}`);
+
+    const text = await ocrImages({
+      onProgress: (path, index, total) =>
+        p.log.step(`${index}/${total} ${path.split("/").at(-1)}`),
+      paths,
+    });
+
+    if (raw) {
+      await Deno.writeTextFile(out, text);
+
+      p.outro(`Wrote raw OCR text to ${out}.`);
+
+      return;
+    }
+
+    const { notifications, warnings } = parseNotifications({ text });
+
+    if (notifications.length === 0) {
+      await Deno.writeTextFile(`${out}.raw`, text);
+
+      p.outro(`No notifications recognised. Raw OCR text is in ${out}.raw.`);
+
+      Deno.exit(1);
+    }
+
+    await Deno.writeTextFile(out, formatNotifications({ notifications }));
+
+    for (const warning of warnings) p.log.warn(warning);
+
+    p.outro(
+      `${notifications.length} notification(s) written to ${out}` +
+        `${warnings.length ? `, ${warnings.length} warning(s)` : ""}.\n` +
+        "Check the file, fix any OCR slip, then run: grana operations prepare " +
+        out,
+    );
+  });

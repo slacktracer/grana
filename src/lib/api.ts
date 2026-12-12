@@ -1,4 +1,5 @@
 import { parseSetCookies } from "./cookies.ts";
+import { parseMonth } from "./months.ts";
 import { loadConfig, loadSession } from "./session.ts";
 
 export class ApiError extends Error {
@@ -110,11 +111,19 @@ export interface OperationAccount {
   name: string;
 }
 
+export interface OperationCategory {
+  categoryID: string;
+  group: GroupRef;
+  name: string;
+}
+
 export interface Operation {
   account: OperationAccount;
   accountID: string;
   amount: number;
   at: string;
+  atTimezone?: string;
+  category?: OperationCategory;
   comments: string;
   operationID: string;
   type: "Expense" | "Income";
@@ -223,6 +232,20 @@ export const getOperations = ({
   const params = new URLSearchParams({ from, to });
 
   return apiFetch(`/operations?${params.toString()}`);
+};
+
+// Also used by other commands (e.g. operations prepare) to load a reference
+// month without going through the CLI.
+export const getMonthOperations = async (
+  { month }: { month: string },
+): Promise<{ month: string; operations: Operation[] }> => {
+  const range = parseMonth({ month });
+
+  const operations = await apiFetch<Operation[]>(
+    `/operations?${new URLSearchParams({ from: range.from, to: range.to })}`,
+  );
+
+  return { month: range.month, operations };
 };
 
 export const patchOperation = ({

@@ -7,7 +7,10 @@ import { updateCategoryCommand } from "./src/commands/categories/update.ts";
 import { createGroupCommand } from "./src/commands/groups/create.ts";
 import { updateGroupCommand } from "./src/commands/groups/update.ts";
 import { createOperationsCommand } from "./src/commands/operations/create.ts";
+import { fetchOperationsCommand } from "./src/commands/operations/fetch.ts";
 import { moveOperationCommand } from "./src/commands/operations/move.ts";
+import { ocrOperationsCommand } from "./src/commands/operations/ocr.ts";
+import { prepareOperationsCommand } from "./src/commands/operations/prepare.ts";
 import { createTransferCommand } from "./src/commands/transfers/create.ts";
 import { updateTransferCommand } from "./src/commands/transfers/update.ts";
 
@@ -36,7 +39,10 @@ await new Command()
     new Command()
       .description("Manage operations.")
       .command("create", createOperationsCommand)
-      .command("move", moveOperationCommand),
+      .command("fetch", fetchOperationsCommand)
+      .command("move", moveOperationCommand)
+      .command("ocr", ocrOperationsCommand)
+      .command("prepare", prepareOperationsCommand),
   )
   .command(
     "transfers",
