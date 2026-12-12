@@ -187,7 +187,8 @@ Each file looks like this (tab-separated, one notification per line):
 ```
 
 If the engine is installed but the language data is not, the command names the
-missing package instead of failing mid-run.
+missing package instead of failing mid-run. An image with no notifications is
+listed by name, so a stray photo in the folder is obvious.
 
 `at` is local wall-clock time, `kind` is `credit`, `debit`, `pixIn` or `pixOut`,
 `amount` is signed cents (`pixIn` positive), and `cardFinal` is the last four

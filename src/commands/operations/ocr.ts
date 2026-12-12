@@ -2,7 +2,9 @@ import { Command } from "@cliffy/command";
 import * as p from "@clack/prompts";
 
 import {
+  dedupeNotifications,
   formatNotifications,
+  keepUnresolvedWarnings,
   parseNotifications,
 } from "../../lib/notifications.ts";
 import {
@@ -92,7 +94,35 @@ export const ocrOperationsCommand = new Command()
       return;
     }
 
-    const { notifications, warnings } = parseNotifications({ text });
+    // Parse per image so an image without any notification can be named. Files
+    // that are not bank notifications (a scanned document, a photo of a sheet)
+    // otherwise slip in as "unknown notification" warnings.
+    const chunks = text.split(/^===== /m).filter(Boolean);
+
+    const parsed = chunks.map((chunk) => {
+      const [path, ...rest] = chunk.split("\n");
+
+      return { ...parseNotifications({ text: rest.join("\n") }), path };
+    });
+
+    const notifications = [...dedupeNotifications({
+      notifications: parsed.flatMap((result) => result.notifications),
+    })].sort((a, b) => b.at.localeCompare(a.at));
+
+    // Warnings from an image with no notifications add nothing: naming the file
+    // is the whole message.
+    const warnings = keepUnresolvedWarnings({
+      notifications,
+      warnings: parsed
+        .filter((result) => result.notifications.length > 0)
+        .flatMap((result) => result.warnings),
+    });
+
+    for (const result of parsed) {
+      if (result.notifications.length > 0) continue;
+
+      p.log.warn(`no notifications in ${result.path.split("/").at(-1)}`);
+    }
 
     if (notifications.length === 0) {
       await Deno.writeTextFile(`${out}.raw`, text);

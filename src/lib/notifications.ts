@@ -115,6 +115,10 @@ export const splitBlocks = ({ lines }: { lines: string[] }): Block[] => {
 export const cleanRecipient = ({ value }: { value: string }): string =>
   collapse({ value }).replace(/[\s.]+$/, "").trim();
 
+export const snippet = (
+  { value, size }: { value: string; size?: number },
+): string => value.slice(0, size ?? 48).trim();
+
 export const parseBlock = (
   { at, body }: { at: string; body: string },
 ): { notification?: Notification; warning?: string } => {
@@ -197,7 +201,9 @@ export const parseBlock = (
     };
   }
 
-  return { warning: `${at}: unknown notification` };
+  return {
+    warning: `${at}: unknown notification: "${snippet({ value: body })}"`,
+  };
 };
 
 export const dedupeNotifications = (
@@ -218,6 +224,19 @@ export const dedupeNotifications = (
 
     return true;
   });
+};
+
+export const keepUnresolvedWarnings = (
+  {
+    notifications,
+    warnings,
+  }: { notifications: Notification[]; warnings: string[] },
+): string[] => {
+  const resolved = new Set(
+    notifications.map((notification) => notification.at),
+  );
+
+  return warnings.filter((warning) => !resolved.has(warning.split(": ")[0]));
 };
 
 export const parseNotifications = (
@@ -247,9 +266,7 @@ export const parseNotifications = (
     ),
     // A screenshot that cuts a notification in half still lists it lower down in
     // the next one; only keep warnings that no screenshot resolved.
-    warnings: warnings.filter((warning) =>
-      !resolved.has(warning.split(": ")[0])
-    ),
+    warnings: keepUnresolvedWarnings({ notifications, warnings }),
   };
 };
 
