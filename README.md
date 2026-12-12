@@ -283,16 +283,33 @@ Nothing is sent by this command; review the CSV, then run `operations create`.
 
 ---
 
-### Fetch a month of operations
+### Fetch operations
 
 ```bash
 deno task operations fetch 2026-11 -o ops-2026-11.json
+deno task operations fetch 2026-01 --to 2026-12 --flat -f at,amount,category -o year.json
 ```
 
-Writes every operation of a calendar month (local time) as JSON — the format
-`prepare --reference` reads. Prints to stdout when `--out` is omitted. The same
-call is exported as `getMonthOperations` in `src/lib/api.ts`, so other commands
-can fetch a month without shelling out.
+Writes operations as JSON — the format `prepare --reference` reads. Prints to
+stdout when `--out` is omitted. Options:
+
+- `--to <month>` — fetch a range instead of a single month, inclusive of both
+  ends
+- `--flat` — flatten `account` to its name and `category` to `Group/Name`
+  instead of nested objects with ids
+- `-f`, `--fields <list>` — keep only these fields, comma-separated; unknown
+  names are rejected with the list of valid ones. With `--flat` the valid fields
+  are `account`, `amount`, `at`, `category`, `comments`, `operationID`, `type`
+
+Two years of everything is ~2MB and awkward to read;
+`--flat -f
+at,amount,type,category,comments` brings a year down to ~300KB and is
+what you want for analysis (counting categories, finding clusters worth their
+own category) rather than for `prepare --reference`, which needs the full
+objects.
+
+The month call is exported as `getMonthOperations` in `src/lib/api.ts`, so other
+commands can fetch a month without shelling out.
 
 ---
 

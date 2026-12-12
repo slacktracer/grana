@@ -15,8 +15,8 @@ export const ocrOperationsCommand = new Command()
   })
   .option(
     "-l, --lang <code:string>",
-    "tesseract language(s): eng, por, eng+por.",
-    { default: "eng" },
+    "tesseract language(s): por, eng, por+eng.",
+    { default: "por" },
   )
   .option(
     "--raw",
