@@ -1,7 +1,8 @@
 # grana
 
-A Deno CLI to interact with the Denarii API. Supports login and interactive
-management of transfers, operations, groups, and categories.
+A Deno CLI to interact with the Denarii API. Supports login, interactive
+management of transfers, operations, groups, and categories, and bulk creation
+of operations from a JSON file.
 
 ## Requirements
 
@@ -158,10 +159,98 @@ Fields:
 
 ---
 
+### Move operations between accounts
+
+```bash
+deno task operations move
+```
+
+Reassigns every operation on one account, inside a date range, to another
+account — the usual fix after a card was recorded under the wrong account.
+
+Interactive flow:
+
+1. Fetches your accounts from the server
+2. Prompts you to select the **from** account
+3. Prompts you to select the **to** account (the from account is not offered)
+4. Prompts for the **from** and **to** dates as `year month day`, with `*` for
+   any field to keep the current value (for example `2026 12 1` or `* * *`). The
+   from date defaults to the first day of the current month and the to date to
+   today
+5. Lists every operation on the from account in that range as
+   `date | type | amount | account | comments | operationID`, followed by
+   `Income | Expense | Net` totals
+6. Asks for confirmation, then PATCHes each operation one at a time, printing
+   `OK operationID` or `FAIL operationID: message`
+
+Both ends of the range are whole days: from `00:00:00` of the from date to
+`23:59:59.999` of the to date. Only the account is changed; amounts, dates,
+categories, and comments stay as they are. Accounts and dates are saved to
+`~/.grana/config.json` and offered as defaults next time.
+
+Ends with `Done. N succeeded, M failed.` If the from account has no operations
+in the range it prints `Nothing to do.`
+
+---
+
+### Create a category
+
+```bash
+deno task categories create
+```
+
+Prompts for the **group** (sorted by name) and a **name**, then POSTs the
+category. Prints the created category as JSON. Requires at least one group.
+
+---
+
+### Update a category
+
+```bash
+deno task categories update
+```
+
+Interactive flow:
+
+1. Fetches your categories and prompts you to pick one (shown as `Name (Group)`,
+   sorted by name)
+2. Asks which fields you want to update — **name**, **group**, or both
+3. Prompts for the new values, showing the current ones as defaults
+
+Prints the updated category as JSON.
+
+---
+
+### Create a group
+
+```bash
+deno task groups create
+```
+
+Prompts for a **name**, then POSTs the group. Prints the created group as JSON.
+
+---
+
+### Update a group
+
+```bash
+deno task groups update
+```
+
+Prompts you to pick a group (sorted by name), then for a new name with the
+current one as the default. Prints the updated group as JSON.
+
+---
+
 ## Session
 
 The session cookie is stored at `~/.grana/session.json`. If your session expires
 or you want to switch servers, just run `login` again.
+
+Commands also recover on their own: on a `401` they prompt for your username and
+password once, save the new session, and retry. That retry happens once for the
+initial fetch and once for the per-operation loop, so a command does not abort
+half way through a list just because the session expired.
 
 ## Notes
 
