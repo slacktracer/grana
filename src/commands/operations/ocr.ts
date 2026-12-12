@@ -14,16 +14,22 @@ export const ocrOperationsCommand = new Command()
     default: "notifications.txt",
   })
   .option(
+    "-l, --lang <code:string>",
+    "tesseract language(s): eng, por, eng+por.",
+    { default: "eng" },
+  )
+  .option(
     "--raw",
     "Write the raw OCR text instead of the parsed notifications.",
   )
-  .action(async ({ out, raw }, ...targets: string[]) => {
+  .action(async ({ lang, out, raw }, ...targets: string[]) => {
     p.intro("operations ocr");
 
     if (!(await hasTesseract())) {
       p.outro(
         "tesseract not found. Install it first:\n" +
-          "  sudo zypper install tesseract-ocr tesseract-ocr-traineddata-english",
+          "  sudo zypper install tesseract-ocr tesseract-ocr-traineddata-eng\n" +
+          "(or tesseract-ocr-traineddata-por for Portuguese notifications)",
       );
 
       Deno.exit(1);
@@ -50,6 +56,7 @@ export const ocrOperationsCommand = new Command()
     for (const path of paths) p.log.message(`  ${path}`);
 
     const text = await ocrImages({
+      lang,
       onProgress: (path, index, total) =>
         p.log.step(`${index}/${total} ${path.split("/").at(-1)}`),
       paths,

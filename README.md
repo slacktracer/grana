@@ -8,8 +8,10 @@ turning bank notification screenshots into operations.
 
 - [Deno](https://deno.com/) 2.x
 - A running Denarii server
-- `tesseract` (only for `operations ocr`):
-  `sudo zypper install tesseract-ocr tesseract-ocr-traineddata-english`
+- `tesseract` (only for `operations ocr`): the engine plus a language model —
+  `sudo zypper install tesseract-ocr tesseract-ocr-traineddata-eng` (add
+  `tesseract-ocr-traineddata-por` for Portuguese text, which the Inter
+  notifications are)
 
 ## Setup
 
@@ -171,6 +173,8 @@ Runs `tesseract` over every image (files and/or directories) and writes the
 notifications it recognises to `notifications.txt`. Options:
 
 - `-o`, `--out <file>` — output path, defaults to `notifications.txt`
+- `-l`, `--lang <code>` — tesseract language data, defaults to `eng`; `por` or
+  `eng+por` reads accented Portuguese better
 - `--raw` — write the raw OCR text instead of the parsed notifications
 
 Each file looks like this (tab-separated, one notification per line):

@@ -47,9 +47,11 @@ export const hasTesseract = async (): Promise<boolean> => {
   }
 };
 
-export const ocrImage = async ({ path }: { path: string }): Promise<string> => {
+export const ocrImage = async (
+  { lang, path }: { lang: string; path: string },
+): Promise<string> => {
   const { success, stderr, stdout } = await new Deno.Command("tesseract", {
-    args: [path, "stdout", "-l", "eng"],
+    args: [path, "stdout", "-l", lang],
     stderr: "piped",
     stdout: "piped",
   }).output();
@@ -65,9 +67,11 @@ export const ocrImage = async ({ path }: { path: string }): Promise<string> => {
 
 export const ocrImages = async (
   {
+    lang,
     onProgress,
     paths,
   }: {
+    lang: string;
     onProgress?: (path: string, index: number, total: number) => void;
     paths: string[];
   },
@@ -77,7 +81,7 @@ export const ocrImages = async (
   for (const [index, path] of paths.entries()) {
     onProgress?.(path, index + 1, paths.length);
 
-    parts.push(`===== ${path}\n${await ocrImage({ path })}`);
+    parts.push(`===== ${path}\n${await ocrImage({ lang, path })}`);
   }
 
   return parts.join("\n");
