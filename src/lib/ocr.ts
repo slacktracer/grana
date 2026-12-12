@@ -86,3 +86,35 @@ export const ocrImages = async (
 
   return parts.join("\n");
 };
+
+export const parseLanguages = ({ output }: { output: string }): string[] =>
+  output
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith("List of available"));
+
+export const requestedLanguages = ({ lang }: { lang: string }): string[] =>
+  lang.split("+").map((code) => code.trim()).filter(Boolean);
+
+export const missingLanguages = (
+  { available, lang }: { available: string[]; lang: string },
+): string[] =>
+  requestedLanguages({ lang }).filter((code) => !available.includes(code));
+
+export const listLanguages = async (): Promise<string[]> => {
+  try {
+    const { stderr, stdout } = await new Deno.Command("tesseract", {
+      args: ["--list-langs"],
+      stderr: "piped",
+      stdout: "piped",
+    }).output();
+
+    const decoder = new TextDecoder();
+
+    return parseLanguages({
+      output: `${decoder.decode(stdout)}\n${decoder.decode(stderr)}`,
+    });
+  } catch {
+    return [];
+  }
+};

@@ -5,7 +5,13 @@ import {
   formatNotifications,
   parseNotifications,
 } from "../../lib/notifications.ts";
-import { expandTargets, hasTesseract, ocrImages } from "../../lib/ocr.ts";
+import {
+  expandTargets,
+  hasTesseract,
+  listLanguages,
+  missingLanguages,
+  ocrImages,
+} from "../../lib/ocr.ts";
 
 export const ocrOperationsCommand = new Command()
   .description("OCR screenshots of bank notifications into notifications.txt.")
@@ -30,6 +36,22 @@ export const ocrOperationsCommand = new Command()
         "tesseract not found. Install it first:\n" +
           "  sudo zypper install tesseract-ocr tesseract-ocr-traineddata-eng\n" +
           "(or tesseract-ocr-traineddata-por for Portuguese notifications)",
+      );
+
+      Deno.exit(1);
+    }
+
+    const missing = missingLanguages({
+      available: await listLanguages(),
+      lang,
+    });
+
+    if (missing.length > 0) {
+      p.outro(
+        `tesseract has no ${missing.join(", ")} language data. Install it:\n` +
+          `  sudo zypper install ${
+            missing.map((code) => `tesseract-ocr-traineddata-${code}`).join(" ")
+          }\nOr run with a language you have: -l eng`,
       );
 
       Deno.exit(1);

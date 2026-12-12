@@ -186,6 +186,9 @@ Each file looks like this (tab-separated, one notification per line):
 2026-12-04T18:01	pixOut	-100000		Lorena Maria Barbalho Padrao
 ```
 
+If the engine is installed but the language data is not, the command names the
+missing package instead of failing mid-run.
+
 `at` is local wall-clock time, `kind` is `credit`, `debit`, `pixIn` or `pixOut`,
 `amount` is signed cents (`pixIn` positive), and `cardFinal` is the last four
 digits the notification mentions.
