@@ -13,9 +13,9 @@ import { formatCents } from "../../lib/format.ts";
 import { parseMonth } from "../../lib/months.ts";
 import { runWithSpinner } from "../../lib/prompts.ts";
 
-// Lives in the mindscape vault, beside its note: one place, synced and backed up.
+// Lives in the mindscape vault's app folder: one place, synced and backed up.
 export const DEFAULT_BILLS_PATH = (): string =>
-  `${Deno.env.get("HOME") ?? "."}/source/mindscape/ongoing/grana/bills.json`;
+  `${Deno.env.get("HOME") ?? "."}/source/mindscape/grana/bills.json`;
 
 const ICONS: Record<string, string> = {
   accounted: "=",
