@@ -193,9 +193,10 @@ If the engine is installed but the language data is not, the command names the
 missing package instead of failing mid-run. An image with no notifications is
 listed by name, so a stray photo in the folder is obvious.
 
-Fourteen real screenshots live in [`docs/images`](docs/README.md#images) as a
-regression fixture: that folder must always produce 40 notifications. Longer
-notes are in [`docs/`](docs/).
+The OCR fixture is fourteen real screenshots in
+[`docs/images`](docs/README.md#images) (local only, git-ignored — drop them in
+as `s01`…`s14`): with them in place that folder must produce 40 notifications.
+Longer notes are in [`docs/`](docs/).
 
 `at` is local wall-clock time, `kind` is `credit`, `debit`, `pixIn` or `pixOut`,
 `amount` is signed cents (`pixIn` positive), and `cardFinal` is the last four
