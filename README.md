@@ -166,11 +166,14 @@ Fields:
 ### OCR screenshots into notifications
 
 ```bash
-deno task operations ocr ~/Downloads/screenshots ~/Downloads/one-shot.png
+deno task operations ocr                       # uses ~/source/grana-images
+deno task operations ocr ~/Downloads/screenshots
 ```
 
 Runs `tesseract` over every image (files and/or directories) and writes the
-notifications it recognises to `notifications.txt`. Options:
+notifications it recognises to `notifications.txt`. With no target it reads
+`~/source/grana-images`, and creates that directory if it is missing — one place
+to drop the month's screenshots. Options:
 
 - `-o`, `--out <file>` — output path, defaults to `notifications.txt`
 - `-l`, `--lang <code>` — tesseract language data, defaults to `eng`; `por` or
@@ -355,6 +358,43 @@ in the range it prints `Nothing to do.`
 
 ---
 
+### Update operations (experimental, disabled by default)
+
+```bash
+deno task operations update --month 2026-11 --from "Limbo/Não identificado" \
+  --match fly.io --to "Serviços/Fly.io"
+```
+
+Re-categorises or re-comments existing operations. **It only writes when
+`--unsafe` is passed**; without it the command prints what it would change and
+stops.
+
+- `--month <YYYY-MM>` or `--file <ops.json>` — where the operations come from
+- `--from <Group/Name or name>` — current category
+- `--match <text>` — narrow to operations whose comments contain the text
+- `--ids <id,id>` — explicit operationIDs, overrides the other criteria
+- `--to <Group/Name or name>` — new category
+- `--comments <text>` — new comments, replaces the current ones
+- `--unsafe` — actually send the PATCHes
+
+The selection has to be explicit: with no `--from`, `--match` or `--ids` the
+command refuses to run rather than touching a whole month.
+
+---
+
+### Delete operations (experimental, disabled by default)
+
+```bash
+deno task operations delete --month 2026-11 \
+  --from "Doação/Doação Extraoficial" --match "Jéssica" --unsafe
+```
+
+Same selection options as `update`, also needs `--unsafe` to write. denarii soft
+deletes: the row stays with `deleted = true`, so the operation disappears from
+the app but is still in the database.
+
+---
+
 ### Create a category
 
 ```bash
@@ -401,6 +441,71 @@ deno task groups update
 
 Prompts you to pick a group (sorted by name), then for a new name with the
 current one as the default. Prints the updated group as JSON.
+
+---
+
+### Monthly bills
+
+```bash
+deno task bills status
+deno task bills status --month 2026-11 --today 2026-11-22
+```
+
+Compares the bills list against a month of operations and prints one line per
+bill, ordered by urgency:
+
+| mark | state     | meaning                                                   |
+| ---- | --------- | --------------------------------------------------------- |
+| `X`  | overdue   | the usual day has passed this month and nothing matched   |
+| `!`  | due       | falls within the next 5 days                              |
+| `x`  | missing   | a past month with no matching operation                   |
+| `=`  | accounted | listed as handled this month, e.g. a card bill paid later |
+| `.`  | upcoming  | later this month                                          |
+| `v`  | paid      | matched, with the date and amount that matched            |
+| `-`  | cancelled | kept in the file for the record                           |
+
+Options:
+
+- `--file <file>` — bills file, defaults to `~/source/bills.json`
+- `--month <YYYY-MM>` — month to check, defaults to the current one
+- `--today <YYYY-MM-DD>` — pretend today is this day
+- `--ops <file>` — read operations from JSON instead of the API
+- `--record` — append this month's matches to each bill's `history` (last 3
+  kept)
+
+The file is plain JSON and hand-editable:
+
+```json
+{
+  "bills": [
+    {
+      "account": "MasterCard Inter",
+      "category": "Serviços/Netflix",
+      "day": 24,
+      "history": [{ "at": "2026-11-24", "value": 5190 }],
+      "match": ["NETFLIX"],
+      "name": "Netflix",
+      "value": 5780
+    },
+    {
+      "accounted": { "2026-12": "on the card, pays in January" },
+      "day": 10,
+      "match": ["UNIMED"],
+      "name": "Plano de Saúde Unimed",
+      "value": 82391
+    }
+  ]
+}
+```
+
+- `match` — one or more patterns looked for in the operation's comments, case-
+  and accent-insensitively; `category` is an alternative match
+- `value` — usual amount in cents; omit it for bills that vary (USD charges) and
+  any amount on the right day will match
+- `tolerance` — cents of slack on `value`, default 15% (minimum 5,00)
+- `window` — days of slack around `day`, default 6
+- `accounted` — month → note, for bills that are covered without an operation
+- `cancelled` — keep a bill in the file without it ever counting
 
 ---
 

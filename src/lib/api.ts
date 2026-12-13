@@ -250,15 +250,23 @@ export const getMonthOperations = async (
 
 export const patchOperation = ({
   accountID,
+  data,
   operationID,
 }: {
-  accountID: string;
+  accountID?: string;
+  data?: Record<string, unknown>;
   operationID: string;
 }): Promise<Operation> =>
   apiFetch(`/operations/${operationID}`, {
-    body: JSON.stringify({ accountID }),
+    body: JSON.stringify({ accountID, ...data }),
     method: "PATCH",
   });
+
+// The API soft-deletes: the row stays, `deleted` flips to true.
+export const deleteOperation = (
+  { operationID }: { operationID: string },
+): Promise<{ deletedOperation: Operation }> =>
+  apiFetch(`/operations/${operationID}`, { method: "DELETE" });
 
 export function getTransfers(
   options?: { from?: string; to?: string },

@@ -118,3 +118,8 @@ export const listLanguages = async (): Promise<string[]> => {
     return [];
   }
 };
+
+// Screenshots are dropped here by default so `grana operations ocr` needs no
+// argument: one place, cleared out after each month is filed.
+export const defaultImagesPath = (): string =>
+  `${Deno.env.get("HOME") ?? "."}/source/grana-images`;

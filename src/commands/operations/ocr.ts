@@ -8,6 +8,7 @@ import {
   parseNotifications,
 } from "../../lib/notifications.ts";
 import {
+  defaultImagesPath,
   expandTargets,
   hasTesseract,
   listLanguages,
@@ -17,7 +18,7 @@ import {
 
 export const ocrOperationsCommand = new Command()
   .description("OCR screenshots of bank notifications into notifications.txt.")
-  .arguments("<targets...:string>")
+  .arguments("[targets...:string]")
   .option("-o, --out <file:string>", "Output file.", {
     default: "notifications.txt",
   })
@@ -30,7 +31,7 @@ export const ocrOperationsCommand = new Command()
     "--raw",
     "Write the raw OCR text instead of the parsed notifications.",
   )
-  .action(async ({ lang, out, raw }, ...targets: string[]) => {
+  .action(async ({ lang, out, raw }, ...given: string[]) => {
     p.intro("operations ocr");
 
     if (!(await hasTesseract())) {
@@ -57,6 +58,14 @@ export const ocrOperationsCommand = new Command()
       );
 
       Deno.exit(1);
+    }
+
+    const targets = given.length > 0 ? given : [defaultImagesPath()];
+
+    if (given.length === 0) {
+      await Deno.mkdir(targets[0], { recursive: true }).catch(() => {});
+
+      p.log.step(`No target given, using ${targets[0]}`);
     }
 
     let paths: string[];

@@ -256,10 +256,6 @@ export const parseNotifications = (
     if (warning) warnings.push(warning);
   }
 
-  const resolved = new Set(
-    notifications.map((notification) => notification.at),
-  );
-
   return {
     notifications: [...dedupeNotifications({ notifications })].sort((a, b) =>
       b.at.localeCompare(a.at)
