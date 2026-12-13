@@ -466,7 +466,8 @@ bill, ordered by urgency:
 
 Options:
 
-- `--file <file>` — bills file, defaults to `~/source/bills.json`
+- `--file <file>` — bills file, defaults to
+  `~/source/mindscape/ongoing/grana/bills.json` (the vault, beside its note)
 - `--month <YYYY-MM>` — month to check, defaults to the current one
 - `--today <YYYY-MM-DD>` — pretend today is this day
 - `--ops <file>` — read operations from JSON instead of the API
