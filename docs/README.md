@@ -67,6 +67,27 @@ grana operations fetch 2025-01 --to 2026-12 --flat \
   -f at,amount,type,account,category,comments,operationID -o two-years.json
 ```
 
+## What the notification feed misses
+
+The pipeline is a catch-up tool, not a bookkeeping system. Push notifications
+are a partial view of the month:
+
+- **Boletos are notifications but not operations** (it says a bill was issued,
+  not that it was paid), so a bill paid by boleto never appears in the feed.
+- **Card bills are not itemised**: the individual purchases arrive, the fatura
+  payment does not.
+- **Transfers between your own accounts and cash withdrawals** are not
+  operations, and some of them produce no notification at all.
+- **A payment made from another account or by someone else** is invisible.
+
+That is why the month needs a second pass: `grana bills status` answers "was
+each monthly bill actually paid?", and anything that produces neither an
+operation nor a bill sits in `Limbo/Não identificado` until it is classified.
+
+The intended rhythm is **daily**: OCR today's screenshots, `prepare`, check the
+few flagged rows, create. A month at a time means a long review and a month of
+guesses about which charge was what.
+
 ## Constraints and gaps
 
 - **tesseract needs its language data.** The engine alone is not enough; the
