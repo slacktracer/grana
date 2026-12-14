@@ -37,3 +37,15 @@ Guidance for any coding agent working in this repository.
 - Functions must have verbs. If you consider an exception let me know.
 - Do not use UPPERCASE or snake_case for naming. Use camelCase for constants,
   variables, and functions; use PascalCase for types.
+
+## Commits, pushes and tags
+
+- An agent may commit, tag, push and install without asking each time — but
+  not on every change.
+- Commit in small steps; **push** when a coherent change set is done (a
+  feature, a fix worth sharing, a docs pass), not after every tiny edit, and
+  don't let finished work sit unpushed for long.
+- **Tag** a release only at those boundaries or when the user asks; never
+  tag every commit. Say which tag you propose and why.
+- This is for projects with a well-defined API and releases (a CLI, a
+  versioned tool); a loose repo just commits and pushes.
