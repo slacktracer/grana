@@ -144,9 +144,25 @@ unchanged by the older years; the subscription clusters are the same.
   new `Serviços/*` categories. Limbo is now 214 ops.
 - **`Serviços/Fly.io` existed twice**: `43f06e9c` (2025-02-05, the real one)
   and `6894df31` (2026-03-09, its `categoryID` equals the `Serviços` groupID),
-  5 ops and 1 op. The stray op was moved to `43f06e9c`; the duplicate is now
-  empty and needs trashing or renaming in the app — grana has no category
-  delete.
+  5 ops and 1 op. The stray op was moved to `43f06e9c`; the duplicate was
+  soft-deleted through `DELETE /categories/:id` (0 ops referenced it).
+  `getCategories`/`getGroups` in grana now drop `deleted` rows — denarii
+  returns them — and `deleteCategory` was added to `src/lib/api.ts`; there is no
+  `categories delete` command yet.
+- **Done: steps 2–3 and 5, 654 ops.**
+  - `Ajustes`: `Cashback` 2, `Desconhecido` 6, `Diferença` 4, `Estorno` 1 (the
+    reconciliation entries from Limbo; `Do João para a conta no porco voador`
+    +150,00 was left in Limbo, it is not an adjustment).
+  - `CNH`: `Exame` 2 (toxicológico, exame prático), `Taxas` 4 (Detran, 2×
+    Registro Civil, taxa do exame teórico). `Serviços/Cartório`,
+    `Certificadora`, `Fotos 3x4` and the `Do Detran.` −7,50 in
+    `Guloseimas/Doce` were left alone.
+  - `Banco`: `IOF` 284, `Anuidade` 112, `Tarifas` 180 (BB/TED, BB/TPS BB,
+    ENCARGOS, TRANSFERÊNCIA, CrediFiesc CADASTRO/TARIFA CADASTRO/Taxas),
+    `Seguro Cartão` 59. Left: BB `AJUSTE VAR CAMBIAL` 15, `Variação cambial` 1,
+    `JUROS ABSURDOS` 1, `CARTÃO BB TOTAL` 25, `Estorno de crédito/débito` 4;
+    CrediFiesc `Juros` 2, `PIX` 1, `ESTORNO CARTAO AILOS` 1 (contributions and
+    Sobras stay); `Itaú/Cartão de Crédito` 15. The `Inter` group is now empty.
 - The subscription merchant patterns were added to
   `~/source/merchant-rules.json` so `operations prepare` files them from next
   month on.
