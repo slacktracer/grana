@@ -130,10 +130,30 @@ Merchants repeating in the comments without a category of their own:
    (`--set-category <old> <new>`, or a mapping file) would be the piece to add —
    then this whole list is one command per mapping.
 
+## Progress (2026-12-16)
+
+The data really starts 2012-03-18, not 2014: 2012-03..2026-12 is **24,805
+ops, 1,036 categories**, 59 groups. The counts above (2025-01..2026-12) are
+unchanged by the older years; the subscription clusters are the same.
+
+- **Done: step 1, Limbo subscriptions.** 63 ops moved out of
+  `Limbo/Não identificado` (`operations update --ids … --unsafe`, and
+  `patchOperation` for Fly.io): Claude 16 → `Serviços/Claude`, Patreon 20 →
+  `Doação/Patreon`, Fly.io 15 → `Serviços/Fly.io`, Farmkind 6 →
+  `Doação/Farmkind`, Kindle Unlimited 3, Deepseek 1, Buzzkill 1, Telegram 1 →
+  new `Serviços/*` categories. Limbo is now 214 ops.
+- **`Serviços/Fly.io` existed twice**: `43f06e9c` (2025-02-05, the real one)
+  and `6894df31` (2026-03-09, its `categoryID` equals the `Serviços` groupID),
+  5 ops and 1 op. The stray op was moved to `43f06e9c`; the duplicate is now
+  empty and needs trashing or renaming in the app — grana has no category
+  delete.
+- The subscription merchant patterns were added to
+  `~/source/merchant-rules.json` so `operations prepare` files them from next
+  month on.
+
 ## Priority
 
-1. Move the 58 subscription ops out of Limbo — biggest win, zero judgement
-   needed, and most of the target categories already exist.
+1. ~~Move the 58 subscription ops out of Limbo~~ (done, see Progress).
 2. `Ajustes` group for the 12 reconciliation entries — stops noise at the
    source.
 3. CNH group — 5 ops, and you already wanted it.
