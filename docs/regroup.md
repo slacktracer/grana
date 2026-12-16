@@ -18,7 +18,8 @@ Resulting groups: `Casa` 509/117, `Mercado` 2,073/95 (incl.
 13/2 (`Software/Software` 5 from `Serviços` + `Software/Aplicativo` 8 from
 `Coisas`). Also: `Coisas/Concurso` (1, TRT) → `Serviços/Inscrição` (the ENEM and
 concurso fees were already there); `Ingresso/Bicicleta` (4, rentals) →
-`Serviços/Bicicleta` (1). Still in `Coisas`: `Gasolina` 17 (left on purpose) and
+`Serviços/Bicicleta` (1); `Ingresso/Cinema` (63) → `Lazer/Cinema`. `Ingresso` is
+left with 26 venue categories, 36 ops, to decide next. Still in `Coisas`: `Gasolina` 17 (left on purpose) and
 `Nissan Kicks Sense` 6 (waiting for a target).
 
 Keep the item-level categories; fix the groups. The group is what aggregates in
