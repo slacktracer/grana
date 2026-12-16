@@ -26,9 +26,25 @@ is the group for rent _received_.
 - Now: `Aluguel/Bernal do Couto, 126` 155, `Contribuição` 6 (+3.000),
   `Vaga de garagem` 6 (+2.200), `Devolução da caução` 4 (+41.802,97),
   `Aluguel/Aluguel` 2 (+3.350 and −480, undecided).
-- `Moradia/Lisse` 176 (−170.896,27) and `Moradia/Maison Classique` 71
-  (−115.618,15) still mix rent and everything else: the split (below) is not
-  done yet.
+- Split done the same day: `Moradia/Aluguel Lisse` (13 ops, −67.500,00; `Lisse`
+  keeps 163, −103.396,27) and `Moradia/Aluguel Maison Classique` (9 ops,
+  −65.100,00; `Maison Classique` keeps 62, −50.518,15 — incl. the six Feb-2026
+  move-in entries −10.000, −6.000, −1.000, −3.971,25, −3.000 and −28,75
+  "imobiliária").
+
+Moradia rent categories now: `Aluguel Algarve 1108` 19,
+`Aluguel Comendador
+Martins, 157, 62` 10, `Aluguel Roberto Camelier, 270, 2602`
+22, `Aluguel João
+Balbi, 753, 1801` 25, `Aluguel Conselheiro Furtado, 1625, 301`
+25, `Aluguel
+Lisse` 13, `Aluguel Maison Classique` 9. Next to them:
+`Condomínio Algarve
+1108` 19, `Condomínio JP 702` 16, `Condomínio JB 753 1801`
+25, `Caução` 4, `Seguro Fiança` 4, `Seguro Incêndio` 4, `Rescisão` 1,
+`Encerramento de
+contrato` 1; the non-rent leftovers `Lisse` 163 and
+`Maison Classique` 62.
 
 ## Original proposal
 
