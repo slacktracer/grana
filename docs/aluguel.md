@@ -1,4 +1,36 @@
-# Aluguel: all apartment costs in one group (proposal, 2026-12-16)
+# Aluguel (2026-12-16)
+
+**Applied 2026-12-16** (his calls): rents paid stay in **`Moradia`**; `Aluguel`
+is the group for rent _received_.
+
+- `Aluguel/Bernal do Couto, 126` — new category, 155 ops, **+140.543,15, all
+  Income**: `Aluguel/Aluguel` 2012-03 → 2020-09 (112),
+  `Aluguel/Repasse do
+  IPTU` (36), `Aluguel/Custas` (7). The last two
+  categories deleted.
+- `Aluguel/Aluguel` 2020-10 → 2026-02 was a dumping ground; emptied except two
+  undecided ops (below):
+  - the five `Unilos PJ` credits fill **exactly the five months with no
+    `Consultoria/Twiage` payment** (2020-11, 2022-10, 2023-04, 2023-05, 2024-02)
+    → moved to `Consultoria/Twiage`;
+  - 3 tiny Unilos credits (11,74 / 13,87 / 2,28) → `Rendimento/Rendimento`;
+  - Lisse expenses (−5.000, −5.000, −7.500) → `Moradia/Lisse`;
+  - Classique expenses (Feb 2026: −10.000, −6.000, −1.000, −3.000, −28,75,
+    −3.971,25) → `Moradia/Maison Classique`;
+  - the two +500 (2024-08, 2024-09) → `Aluguel/Contribuição` (now 6 ops).
+- Rent paid in `Moradia`: `Aluguel/Conselheiro Furtado 1625 301` → `Moradia`
+  renamed `Aluguel Conselheiro Furtado, 1625, 301` (25 ops with the two
+  2024-07-10 ops taken out of `Comendador Martins`, −88.953,60);
+  `Aluguel/Amalfi 2602` op → `Moradia/Aluguel Roberto Camelier, 270, 2602` (22
+  ops, −99.829,80), category deleted.
+- Now: `Aluguel/Bernal do Couto, 126` 155, `Contribuição` 6 (+3.000),
+  `Vaga de garagem` 6 (+2.200), `Devolução da caução` 4 (+41.802,97),
+  `Aluguel/Aluguel` 2 (+3.350 and −480, undecided).
+- `Moradia/Lisse` 176 (−170.896,27) and `Moradia/Maison Classique` 71
+  (−115.618,15) still mix rent and everything else: the split (below) is not
+  done yet.
+
+## Original proposal
 
 Idea: the `Aluguel` group is the home of every apartment cost; one category per
 flat holds **the rent only**, everything else (condomínio, IPTU, deposit,
