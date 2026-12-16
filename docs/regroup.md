@@ -10,8 +10,8 @@ empty `Carro` group deleted; the real group name is `Nissan Kicks Sense
 23/24`,
 the flat export's `Group/Name` split had hidden it; `Coisas` keeps only
 `Gasolina` 17 ops — later the same day moved to a new `Carro Alugado/Gasolina`
-group, so `Coisas` is empty: 0 ops, just the unused `Cafeteira` and
-now-empty `Concurso` categories). Verified: 24,805 ops, same per-year counts.
+group, so `Coisas` is empty and later deleted together with its two unused categories
+(`Cafeteira`, `Concurso`)). Verified: 24,805 ops, same per-year counts.
 
 Resulting groups: `Casa` 509/117, `Mercado` 2,073/95 (incl.
 `Mercado/Supermercado` 648, moved out of `Miscelânea`), `Comida` 2,901/19,
