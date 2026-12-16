@@ -8,8 +8,12 @@ is the group for rent _received_.
   `Aluguel/Repasse do
   IPTU` (36), `Aluguel/Custas` (7). The last two
   categories deleted.
-- `Aluguel/Aluguel` 2020-10 → 2026-02 was a dumping ground; emptied except two
-  undecided ops (below):
+- `Aluguel/Aluguel` 2020-10 → 2026-02 was a dumping ground; emptied and the
+  category deleted. The last two ops went to `Moradia` (his call):
+  `Aluguel do Quarto, Lisse` (+3.350, 2025-12-02, "Quarto para o Guilherme para
+  a COP. Cinco dias.") and `Aluguel do Salão de Festas, Conselheiro Furtado`
+  (−480, 2024-08-09 — the same day the Conselheiro Furtado rent was paid). The
+  rest:
   - the five `Unilos PJ` credits fill **exactly the five months with no
     `Consultoria/Twiage` payment** (2020-11, 2022-10, 2023-04, 2023-05, 2024-02)
     → moved to `Consultoria/Twiage`;
