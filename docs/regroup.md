@@ -488,7 +488,7 @@ Existing groups that grow: `Vestuário e acessórios`, `Bebida`, `Saúde`, `Farm
 
 | ops | category | guess |
 |---|---|---|
-| 17 | Gasolina | the car group (`Nissan Kicks…/24/Gasolina aditivada` or `Opala/Combustível`) |
+| 17 | Gasolina | **left in `Coisas`** (user, 2026-12-16) |
 | 8 | Aplicativo | `Serviços` (app purchases: drone app, Buzzkill, App Lock) |
 | 6 | Nissan Kicks Sense | `Nissan Kicks Sense 23/24/Acessórios`? (Reparos, Revisão, Partes) |
 | 1 | Concurso | ? |
