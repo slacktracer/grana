@@ -147,7 +147,11 @@ export interface Transfer {
   transferID: string;
 }
 
-export const getGroups = (): Promise<Group[]> => apiFetch("/groups");
+export const getGroups = async (): Promise<Group[]> => {
+  const groups = await apiFetch<Group[]>("/groups");
+
+  return groups.filter((group) => !group.deleted);
+};
 
 export const createGroup = ({ name }: { name: string }): Promise<Group> =>
   apiFetch("/groups", {
@@ -167,7 +171,18 @@ export const updateGroup = ({
     method: "PATCH",
   });
 
-export const getCategories = (): Promise<Category[]> => apiFetch("/categories");
+export const getCategories = async (): Promise<Category[]> => {
+  const categories = await apiFetch<Category[]>("/categories");
+
+  return categories.filter((category) => !category.deleted);
+};
+
+export const deleteCategory = ({
+  categoryID,
+}: {
+  categoryID: string;
+}): Promise<{ deletedCategory: Category }> =>
+  apiFetch(`/categories/${categoryID}`, { method: "DELETE" });
 
 export const createCategory = ({
   groupID,
