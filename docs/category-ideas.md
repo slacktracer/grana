@@ -170,6 +170,12 @@ by the older years; the subscription clusters are the same.
 
 ## Left for review (2026-12-16)
 
+Done since: the two Jéssica refunds were already soft-deleted (not in the live
+list); `Serviços/Carro` → `Carro Alugado/Aluguel` (9 ops); `Condomínio JP 702`
+renamed `Condomínio Jerónimo Pimentel, 236, 702`; 40 unused categories deleted
+and the empty `Inter`, `Miscelânea`, `Carro`, `Coisas` groups deleted. Every
+remaining category is in use (1,036 categories, 65 groups).
+
 - `Limbo/Miskatonic Fund` +150,00 (2026-02-15, "Do João para a conta no porco
   voador") — not an adjustment.
 - `Limbo/Troco Errado?` 2 ops (2017).
