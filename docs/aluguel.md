@@ -48,7 +48,13 @@ Where the ops come from:
 - `Aluguel/Conselheiro Furtado 1625 301` gets the missing July 2024 pair from
   Comendador Martins (25 ops, −88.953,60).
 
-## The old block 2012–2020 (112 ops, −123.597,20)
+## The old block 2012–2020 (112 ops, **+**123.597,20, all `Income`)
+
+These are not paid rents: every one of the 112 ops has `type: Income` (accounts
+`BB`, `Carteira`, `Mother`), and so are `Repasse do IPTU` (36, +16.031,66),
+`Custas` (7, +914,29), `Vaga de garagem` (6, +2.200), `Contribuição` (4,
++2.000). Money coming in. `Aluguel` 2020-10 onward is mixed: the 5 `Unilos PJ`
+credits are Income, the Lisse/Classique strays are Expense.
 
 Monthly value, from the comments and amounts:
 
