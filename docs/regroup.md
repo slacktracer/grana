@@ -3,7 +3,13 @@
 **Applied 2026-12-16**: 379 category moves (PATCH `groupID`), 7 groups created
 (`Casa`, `Eletrônicos`, `Lazer`, `Papelaria`, `Mercado`, `Software`, plus
 `Lazer (fitness)` created and deleted again — its 2 categories live in `Lazer`),
-5 op moves. Verified: 24,805 ops, same per-year counts.
+5 op moves, plus the Nissan Kicks fix (same day: `Coisas/Nissan Kicks Sense` 6
+ops → `Nissan Kicks Sense 23/24/Manutenção`, `Carro/Emplacamento + IPVA` 1 op
+("Kicks.", 2023-07-03) → `Nissan Kicks Sense 23/24/Emplacamento + IPVA`, and the
+empty `Carro` group deleted; the real group name is `Nissan Kicks Sense
+23/24`,
+the flat export's `Group/Name` split had hidden it; `Coisas` keeps only
+`Gasolina` 17 ops). Verified: 24,805 ops, same per-year counts.
 
 Resulting groups: `Casa` 509/117, `Mercado` 2,073/95 (incl.
 `Mercado/Supermercado` 648, moved out of `Miscelânea`), `Comida` 2,901/19,
