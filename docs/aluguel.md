@@ -1,5 +1,18 @@
 # Aluguel (2026-12-16)
 
+**Applied 2026-12-16 (income side):** the 17 income ops of `Aluguel`'s other
+categories went to `Moradia`: `Devolução da caução, Roberto Camelier, 270, 2602`
+(1, +14.137,00), `…, João Balbi, 753, 1801` (1, +11.896,20),
+`…, Conselheiro
+Furtado, 1625, 301` (1, +15.759,87),
+`Aluguel da Vaga de Garagem, Conselheiro
+Furtado, 1625, 301` (6, +2.200,00),
+`Contribuição, Conselheiro Furtado, 1625,
+301` (6, +3.000,00); the 9,90 Petz
+shipping refund went to `Estimação/Remédio` (same-day Petz op there). The three
+`Aluguel` categories deleted — the `Aluguel` group is now only
+`Bernal do Couto, 126` (155, +140.543,15).
+
 **Applied 2026-12-16** (his calls): rents paid stay in **`Moradia`**; `Aluguel`
 is the group for rent _received_.
 
