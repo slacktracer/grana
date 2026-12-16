@@ -160,3 +160,23 @@ the same month as the 6.960 — condomínio? Split it out or keep the pair.
    frete (2026-10-28) — delete/comment?
 6. Rent paid by `Unilos PJ` vs `Unilos PF` accounts is not distinguished in the
    categories — the account field has it.
+
+## Guesses for the income side (2026-12-16)
+
+All Income, all leave `Aluguel` for `Moradia` with the building in the name:
+
+| op                    | amount    | date                    | building                                                              | why                                                                                                                                                                                                      |
+| --------------------- | --------- | ----------------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Devolução da caução` | 14.137,00 | 2022-03-14              | **Roberto Camelier, 270, 2602**                                       | no comment; the last rent there was 2022-03-02, João Balbi's caução was paid 2022-02-21 (13.200)                                                                                                         |
+| `Devolução da caução` | 11.896,20 | 2024-05-10              | **João Balbi, 753, 1801**                                             | comment "Icatu. Rio de Janeiro 1801." — Icatu was the João Balbi guarantor (2022-02-21, −13.200, "João Balbi, 753, 1801. Icatu Capitalização."); left 2024-03                                            |
+| `Devolução da caução` | 15.759,87 | 2025-03-31              | **Conselheiro Furtado, 1625, 301**                                    | "descontado R$5.500,00 de aluguel e mais uns três mil de reparos… senhor Klinge" — Klinge Penna is the 540/month of that flat; left after 2025-02; caução paid there was 22.500 (2.550 + 10.000 + 9.950) |
+| `Devolução da caução` | 9,90      | 2026-10-28              | not a deposit — "devolução do frete da encomenda que fiz para o Petz" | same-day Petz purchase −819,93 is `Estimação/Remédio` → move there                                                                                                                                       |
+| `Vaga de garagem`     | 2.200,00  | 2024-03-01 → 2024-10-18 | **Conselheiro Furtado, 1625, 301**                                    | all 2024, "Jefferson Guimarães.", 275/month                                                                                                                                                              |
+| `Contribuição`        | 3.000,00  | 2024-03-28 → 2024-09-10 | **Conselheiro Furtado, 1625, 301**                                    | all 2024, 500/month, "Senhor e Senhora Padrão." / "senhor Celso e senhora Márcia"                                                                                                                        |
+
+`Moradia/Caução` (the deposits paid, 4 ops −35.700): João Balbi −13.200
+(2022-02-21) and Conselheiro Furtado −22.500 (2024-02-16 −2.550, −10.000;
+2024-02-19 −9.950).
+
+Correction: the 2025-03-31 15.759,87 is a **single** op — an earlier note said
+it appeared twice, that was a printing slip.
