@@ -1,0 +1,38 @@
+# Cleanup map (2026-12-16)
+
+The state: 24,822 ops, 62 groups, 1,077 categories — every category in use, no
+empty group. What is left are 12 single-category groups and a few leftovers.
+
+## Single-category groups
+
+His calls already: `NET`, `Violão`, `Tecido Aéreo` → `Serviços`;
+`Leitura/Gibi` → `Lazer`.
+
+| group / category | ops | what it is | proposal |
+|---|---|---|---|
+| `NET/Mensalidade NET` | 3 (2013, −286,30) | old NET bill | → `Serviços/NET`; delete group |
+| `Tecido Aéreo/Mensalidade TA` | 1 (2012, −50,00) | aerial fabric class (like a gym) | → `Serviços/Tecido Aéreo`; delete group |
+| `Violão/Conserto` | 2 (2023, −240,00, "Rafael Lira. 1/2, 2/2") | a repair | → `Serviços/Conserto de violão`; delete group |
+| `Leitura/Gibi` | 3 (2024, −82,60) | comics | → `Lazer/Gibi`; delete group |
+| `Bônus/Shift Code` | 13 (2016-12 → 2017-05, +27.380,70 Income) | Shift Code salary, advance, 13th, VR, rescisão | → `Salário/Shift Code`; delete group |
+| `Contribuição/Aniversariantes do mês` | 6 (2017, −40,00, "Fábrica/Shift Code.") | work birthday pool | → `Presente/Aniversariantes do mês`; delete group |
+| `Aposta/Ismael` | 2 (2015 +100,00; 2016 −2,00) | a bet with Ismael | → `Pessoas/Ismael`? or leave |
+| `Pontos/Dotz` | 2 (2017, +25,00, "Angeloni.") | Dotz points | → `Ajustes/Cashback` |
+| `Prêmio/Geek Hunter` | 1 (2017, +770,25) | a prize | → `Salário/Prêmio`? or leave |
+| `Orçamento Mensal/Despesas Diversas` | 45 (2026, −91.010,00) | 2026 monthly envelopes: 5.000, 10.000 "Mês.", 1.500, 2.000 … with "Diaristas", "Planos de saúde", "Psicóloga" notes | decide: keep as a budget category, split, or rename |
+| `Saldo Inicial/Saldo Inicial` | 5 (2012-03-18, +13.737,79) | opening balances | keep |
+| `Aluguel/Bernal do Couto, 126` | 155 (+140.543,15 Income) | rent received | keep |
+
+So: 4 groups go by his calls (NET, Tecido Aéreo, Violão, Leitura), 3 more by
+proposal (Bônus, Contribuição, Pontos), 2 marked "?" (Aposta, Prêmio), 1 to
+decide (Orçamento Mensal), 2 stay.
+
+## Other leftovers
+
+| item | ops | state |
+|---|---|---|
+| `Ingresso` venues | 26 cats, 36 ops | plan in `docs/venues.md` (types: Bar, Balada, Show, Museu, Parque, Circo) |
+| `Venda` group (idea c) | `Celular` 17, `Aparelho Eletrônico` 8, `Imóvel` 2, `Extensão elétrica` 1, `Casa` 1 vs `Celular/Crédito` 126 | deferred to a future pass |
+| `Moradia/Maison Classique` −28,75 (2026-02-16, "Classique. Imobiliária.") | 1 | unknown, left there |
+| `Limbo` | 106 ops | saved for a future rework |
+| `CrediFiesc` | `Contribuição PF` 102, `Contribuição PJ` 106, `Sobras` 24 | fine as is (employer-related) |
