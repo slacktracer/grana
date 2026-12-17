@@ -46,3 +46,19 @@ decide (Orçamento Mensal), 2 stay.
 | `Moradia/Maison Classique` −28,75 (2026-02-16, "Classique. Imobiliária.") | 1                                                                                                           | unknown, left there                                                       |
 | `Limbo`                                                                   | 106 ops                                                                                                     | saved for a future rework                                                 |
 | `CrediFiesc`                                                              | `Contribuição PF` 102, `Contribuição PJ` 106, `Sobras` 24                                                   | fine as is (employer-related)                                             |
+
+## Name fixes (2026-12-16)
+
+12 categories had a control character (`\x1a`) in place of an accented letter
+from an old import, plus 3 accent typos; all renamed:
+
+`Saúde/Aferidor de pressão`, `Saúde/Bota ortopédica`,
+`Eletrônicos/Capa impermeável para telefone`, `Mercado/Castanha do Pará`,
+`Estração`→`Estimação/Castração`, `Moradia/Instalação de chuveiro`,
+`Mercado/Massa de cupuaçu`, `Serviços/Pedágio`,
+`Eletrônicos/Pilhas recarregáveis`, `Moradia/Tela de proteção`,
+`Casa/Varal de chão`, `Estimação/Xixi-não`; `Serviços/Assistência Técnica` (was
+Assisténcia), `Serviços/Dedetização` (was Dedetizacão),
+`Vestuário e acessórios/Tênis` (was Ténis). A scan for control chars, double
+spaces, leading/trailing spaces and mojibake (`Ã`, `Â`, U+FFFD) in all group and
+category names is clean now.
