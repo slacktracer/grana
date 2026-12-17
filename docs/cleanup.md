@@ -62,3 +62,16 @@ Assisténcia), `Serviços/Dedetização` (was Dedetizacão),
 `Vestuário e acessórios/Tênis` (was Ténis). A scan for control chars, double
 spaces, leading/trailing spaces and mojibake (`Ã`, `Â`, U+FFFD) in all group and
 category names is clean now.
+
+## Comments sweep (2026-12-16)
+
+The old import also left `\x1a` in **3,662 comments** (631 distinct words, e.g.
+`Z\x1a` Zé 451×, `Rold\x1ao` Roldão 315×, `Florian\x1apolis` 26×). Fixed 3,639
+ops: 252 words resolved against the clean-comment vocabulary, 344 mapped by
+hand; the whole comment was rewritten per op. Left: **25 comments / 20 tokens**
+that are proper names I could not guess (`Quit\x1aria` 3, `PizzaL\x1aca` 3,
+`nen\x1a\x1a\x1a\x1am` 2, `T\x1aricas`, `L\x1adica`, `Maraca\x1ape`, `Pucu\x1a`,
+`Condur\x1a`, `Pizzal\x1aca`, `Eletrom\x1aveis`, `Ilh\x1au`, `Queir\x1as`,
+`Cain\x1a`, `D\x1adiva`, `pan\x1ao`, `Sap\x1alio`, `mal\x1ao`, `Caribe\x1ao`,
+`Manch\x1aria`, `Carab\x1as`) and **26 comments with a `\ufffd`** (a lost char,
+likely punctuation) — untouched.
