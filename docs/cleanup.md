@@ -54,7 +54,7 @@ from an old import, plus 3 accent typos; all renamed:
 
 `Saúde/Aferidor de pressão`, `Saúde/Bota ortopédica`,
 `Eletrônicos/Capa impermeável para telefone`, `Mercado/Castanha do Pará`,
-`Estração`→`Estimação/Castração`, `Moradia/Instalação de chuveiro`,
+`Estimação/Castração` (`Castra\x1a\x1ao`), `Moradia/Instalação de chuveiro`,
 `Mercado/Massa de cupuaçu`, `Serviços/Pedágio`,
 `Eletrônicos/Pilhas recarregáveis`, `Moradia/Tela de proteção`,
 `Casa/Varal de chão`, `Estimação/Xixi-não`; `Serviços/Assistência Técnica` (was
