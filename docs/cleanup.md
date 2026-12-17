@@ -75,3 +75,10 @@ that are proper names I could not guess (`Quit\x1aria` 3, `PizzaL\x1aca` 3,
 `Cain\x1a`, `D\x1adiva`, `pan\x1ao`, `Sap\x1alio`, `mal\x1ao`, `Caribe\x1ao`,
 `Manch\x1aria`, `Carab\x1as`) and **26 comments with a `\ufffd`** (a lost char,
 likely punctuation) — untouched.
+
+Follow-up: his fixes applied (`PizzaLôca` → "Pizza Lôca" ×4, `Queirós`, `Cainã`,
+`Dádiva`, `Sapólio`, `malão`, `Manchúria`, `Carabás`, `neném` ×4); the 10
+unresolved tokens are marked `[?]` inside 12 comments (`Quit[?]ria` 3,
+`T[?]ricas`, `L[?]dica`, `Maraca[?]pe`, `Pucu[?]`, `Condur[?]`,
+`Eletrom[?]veis`, `Ilh[?]u`, `pan[?]o`, `Caribe[?]o`). No `\x1a` left in any
+comment. `Banco/VISA` → `Banco/Cobrança não identificada`.
