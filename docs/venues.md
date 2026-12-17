@@ -1,4 +1,11 @@
-# Ingresso venues → types (plan, 2026-12-16, updated)
+# Ingresso venues → types (applied 2026-12-16)
+
+**Applied**: 7 categories created in `Lazer` (`Bar`, `Balada`, `Show`, `Evento`,
+`Museu`, `Parque`, `Circo`), 36 ops moved (comments untouched), the 26 venue
+categories and the `Ingresso` group deleted. `Café com Arte` went to `Bar` (easy
+to move later). Verified: 24,822 ops, 56 groups, 1,060 categories, all in use.
+
+## Original plan
 
 `Cinema` (63 ops) already lives in `Lazer`. What is left in `Ingresso` is 26
 venue categories, 36 ops, −1.908,50 — every name is an event or a venue, each
