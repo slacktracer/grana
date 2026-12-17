@@ -82,3 +82,8 @@ unresolved tokens are marked `[?]` inside 12 comments (`Quit[?]ria` 3,
 `T[?]ricas`, `L[?]dica`, `Maraca[?]pe`, `Pucu[?]`, `Condur[?]`,
 `Eletrom[?]veis`, `Ilh[?]u`, `pan[?]o`, `Caribe[?]o`). No `\x1a` left in any
 comment. `Banco/VISA` → `Banco/Cobrança não identificada`.
+
+Final: `Quitéria` (3), `Lúdica`, `Picuí`; the other guesses applied (`Tóricas`,
+`Maracaípe`, `Condurú`, `Eletromóveis`, `panão`); the 26 `\ufffd` became `.`
+(one `—`: "+Barba. (Senhor líder — em casa)"); only `Ilh[?]u` and
+`Pato de Caribe[?]o` stay marked. No `\x1a`, no `\ufffd` left in any comment.
