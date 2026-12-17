@@ -190,8 +190,9 @@ estornos + CrediFiesc AILOS), `CrediFiesc/PIX` → `Banco/Tarifas`.
 
 Open:
 
-- **Idea c — `Celular/Crédito` 126 vs `Venda/Celular` 17**: decide which group
-  owns phone purchases (`Venda` holds Expense phone/electronics installments).
+- **Idea c — deferred to a future pass (2026-12-16)**: `Celular/Crédito` 126 vs
+  `Venda/Celular` 17 — decide which group owns phone purchases (`Venda` holds
+  Expense phone/electronics installments, `Celular` the line credits).
 - **`Moradia/Maison Classique`** six Feb-2026 move-in entries (−10.000, −6.000,
   −1.000, −3.971,25, −3.000 and −28,75 "imobiliária").
 - **Limbo 106 ops** saved for a future rework (`Não identificado` 79, `Perdido?`
