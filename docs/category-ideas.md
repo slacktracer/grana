@@ -170,27 +170,34 @@ by the older years; the subscription clusters are the same.
 
 ## Left for review (2026-12-16)
 
-Done since: the two Jéssica refunds were already soft-deleted (not in the live
-list); `Serviços/Carro` → `Carro Alugado/Aluguel` (9 ops); `Condomínio JP 702`
-renamed `Condomínio Jerónimo Pimentel, 236, 702`; 40 unused categories deleted
-and the empty `Inter`, `Miscelânea`, `Carro`, `Coisas` groups deleted. Every
-remaining category is in use (1,036 categories, 65 groups).
+Done since: Jéssica refunds already soft-deleted; `Serviços/Carro` →
+`Carro Alugado/Aluguel`; JP 702 renamed
+`Moradia/Condomínio Jerônimo Pimentel,
+236, 702`; 40 unused categories and the
+empty `Inter`, `Miscelânea`, `Carro`, `Coisas`, `Play Store`, `BB`, `Itaú`
+groups deleted; **Limbo triage**: 197 → 106 (91 ops filed: 2024-07 piles,
+Venvanse/Neural/Alegra/Água termal to `Farmácia`, parque/fichas/baralho/dados to
+`Lazer`, Oplima/thinner/rodinhas/filtro/pregos/ prensa/desentupidor etc. to
+`Casa`, festa items to `Presente/Festa`, drinks to `Comida/Conveniência`;
+comments lost their item name, kept the shop; Miskatonic Fund 11 →
+`Ajustes/Desconhecido`, the João +150 → `Ajustes/Estorno`; `Não registrado?`
+merged into `Não identificado`); `Serviços/Documentos` (Cartório 9 +
+Certificadora 4 + Fotos 3x4 2); `Play Store` split: GOOG 3 →
+`Serviços/Play Store`, Taxa única −95,14 → `Software/Google Play`; **Banco**:
+`Banco/Câmbio` 16 (BB câmbio), `Banco/Juros` 3 (BB + CrediFiesc), `Banco/Fatura`
+40 (BB/CARTÃO BB TOTAL 25 + Itaú/Cartão de Crédito 15), `Ajustes/Estorno` +5 (BB
+estornos + CrediFiesc AILOS), `CrediFiesc/PIX` → `Banco/Tarifas`.
 
-- `Limbo/Miskatonic Fund` +150,00 (2026-02-15, "Do João para a conta no porco
-  voador") — not an adjustment.
-- `Limbo/Troco Errado?` 2 ops (2017).
-- `BB`: `AJUSTE VAR CAMBIAL` 15, `Variação cambial` 1, `JUROS ABSURDOS` 1,
-  `CARTÃO BB TOTAL` 25, `Estorno de crédito` 2, `Estorno de débito` 2.
-- `CrediFiesc`: `Juros` 2, `PIX` 1, `ESTORNO CARTAO AILOS` 1.
-- `Itaú/Cartão de Crédito` 15.
-- `Guloseimas/Doce` op of 2026-08-05, −7,50, "Do Detran.".
-- `Serviços/Cartório` 9, `Serviços/Certificadora` 4, `Serviços/Fotos 3x4` 2
-  (section 6 proposes `Serviços/Documentos`).
-- The `Inter` group is now empty; `Miscelânea/Supermercado` is a one-category
-  group; `Limbo/Não registrado?` vs `Limbo/Não identificado`; `Play Store/GOOG`;
-  `Celular/Crédito` vs `Venda/Celular` (section 5).
-- The Jéssica refunds to comment + delete: `a63295f8` −166,28, `9ebf2e30`
-  −100,00.
+Open:
+
+- **Idea c — `Celular/Crédito` 126 vs `Venda/Celular` 17**: decide which group
+  owns phone purchases (`Venda` holds Expense phone/electronics installments).
+- **`Moradia/Maison Classique`** six Feb-2026 move-in entries (−10.000, −6.000,
+  −1.000, −3.971,25, −3.000 and −28,75 "imobiliária").
+- **Limbo 106 ops** saved for a future rework (`Não identificado` 79, `Perdido?`
+  11, `VISA` 10, `Troco Errado?` 2, `Perdido!` 2, `Roubado pelo Inter` 1,
+  `Registro errado?` 1).
+- `Guloseimas/Doce` "Do Detran." −7,50 — fine as is (a sweet bought at Detran).
 
 ## Priority
 
