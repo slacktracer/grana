@@ -126,7 +126,7 @@ increasing cost:
    f16, CPU-only. Embed the merchant, keep the labeled ops as the index.
    Deterministic, ~1ms, picks up variants for free (`SORVETERIA CAIRU` vs
    `Sorveteria Cairú`). Servable through llama.cpp's `/v1/embeddings`, so it can
-   sit behind lllme without touching the dGPU.
+   sit behind lm without touching the dGPU.
 3. **Tiny instruct LLM with constrained output.** Qwen3-0.6B (~400MB Q4) or
    Gemma-3-270M, given the category list plus a few examples and a GBNF/JSON
    grammar so only valid names can be emitted. Better on genuinely new
