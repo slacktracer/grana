@@ -170,6 +170,37 @@ Fields:
 
 ---
 
+### Create an installment purchase (parcelado)
+
+```bash
+deno task operations installments
+deno task operations parcelado --account "MasterCard Inter" \
+  --category "Eletrodoméstico/Reparos" --amount 20000 --count 6 \
+  --at "2026-12-21 13:51" --comments "Máquina de lavar. Assistência técnica Samsung."
+```
+
+Creates one operation per installment, one month apart, on the same local day
+and time (day 31 in a shorter month lands on its last day). Each operation's
+comments get the `i/N.` prefix, like the existing installments (`1/6. …`).
+Anything not passed as an option is asked interactively. The command is also
+available as `parcelado` and `parcelados`. Options:
+
+- `--account <name>` — account name (asked when omitted)
+- `--category <category>` — category, `Group/Name` or name (asked when omitted)
+- `--amount <cents>` — amount **per installment**, in cents (asked when omitted)
+- `--count <n>` — number of installments (asked when omitted)
+- `--at <date>` — first installment, e.g. `"2026-12-21 13:51"`; without a zone
+  it is read as local time, default now when asked (asked when omitted)
+- `--comments <text>` — description; the `i/N.` prefix is added per operation
+- `--type <type>` — `Expense` (default) or `Income`
+- `--dry-run` — print the resolved payloads and exit without creating anything
+- `-y`, `--yes` — skip the confirmation prompt
+
+The account, category, amount and count are validated before anything is sent;
+nothing is created if any check fails.
+
+---
+
 ### Read a Notification Log export into notifications
 
 ```bash

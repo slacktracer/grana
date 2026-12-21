@@ -2,41 +2,18 @@ import { Command } from "@cliffy/command";
 import * as p from "@clack/prompts";
 
 import { reLogin } from "../../lib/auth.ts";
-import type { CreateOperationData } from "../../lib/api.ts";
 import {
   createOperation,
   getAccounts,
   getCategories,
   SessionExpiredError,
 } from "../../lib/api.ts";
-import { formatCents } from "../../lib/format.ts";
+import { formatCreateOperationRow } from "../../lib/format.ts";
 import {
   parseOperations,
   readOperationsFile,
 } from "../../lib/operationsFile.ts";
 import { runWithSpinner } from "../../lib/prompts.ts";
-
-const formatRow = (
-  {
-    accountNames,
-    categoryNames,
-    operation,
-  }: {
-    accountNames: Map<string, string>;
-    categoryNames: Map<string, string>;
-    operation: CreateOperationData;
-  },
-): string => {
-  const account = accountNames.get(operation.accountID) ?? operation.accountID;
-  const amount = formatCents(operation.amount).padStart(10);
-  const category = categoryNames.get(operation.categoryID) ??
-    operation.categoryID;
-  const comments = operation.comments || "(no comments)";
-  const date = operation.at.slice(0, 16);
-  const type = operation.type.padEnd(7);
-
-  return `${date} | ${type} | ${amount} | ${account} | ${category} | ${comments}`;
-};
 
 export const createOperationsCommand = new Command()
   .description("Create operations from a JSON file.")
@@ -114,7 +91,9 @@ export const createOperationsCommand = new Command()
     p.log.message(`\n${operations.length} operation(s) to create:\n`);
 
     for (const operation of operations) {
-      p.log.message(formatRow({ accountNames, categoryNames, operation }));
+      p.log.message(
+        formatCreateOperationRow({ accountNames, categoryNames, operation }),
+      );
     }
 
     if (dryRun) {

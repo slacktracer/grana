@@ -4,6 +4,7 @@ import type { Category, Operation, Transfer } from "./api.ts";
 import {
   formatCategoryLabel,
   formatCents,
+  formatCreateOperationRow,
   formatOperationRow,
   formatTransferLabel,
 } from "./format.ts";
@@ -62,6 +63,32 @@ Deno.test("formatOperationRow includes all key fields", () => {
   assertStringIncludes(row, "Checking");
   assertStringIncludes(row, "Groceries");
   assertStringIncludes(row, "op-123");
+});
+
+Deno.test("formatCreateOperationRow shows resolved account and category", () => {
+  const row = formatCreateOperationRow({
+    accountNames: new Map([["acc-1", "MasterCard Inter"]]),
+    categoryNames: new Map([["cat-1", "Eletrodoméstico/Reparos"]]),
+    operation: {
+      accountID: "acc-1",
+      amount: -20000,
+      amountPerUnit: -20000,
+      at: "2026-12-21T16:51:00.000Z",
+      atTimezone: "America/Belem",
+      categoryID: "cat-1",
+      comments: "1/6. Máquina de lavar.",
+      confirmed: true,
+      createdAtTimezone: "UTC",
+      operationID: "op-1",
+      type: "Expense",
+      unitCount: 1,
+    },
+  });
+
+  assertEquals(
+    row,
+    "2026-12-21T16:51 | Expense |    -200.00 | MasterCard Inter | Eletrodoméstico/Reparos | 1/6. Máquina de lavar.",
+  );
 });
 
 Deno.test("formatOperationRow uses (no comments) for empty comments", () => {

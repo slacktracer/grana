@@ -10,6 +10,7 @@ import { updateGroupCommand } from "./src/commands/groups/update.ts";
 import { createOperationsCommand } from "./src/commands/operations/create.ts";
 import { deleteOperationsCommand } from "./src/commands/operations/delete.ts";
 import { fetchOperationsCommand } from "./src/commands/operations/fetch.ts";
+import { createInstallmentsCommand } from "./src/commands/operations/installments.ts";
 import { moveOperationCommand } from "./src/commands/operations/move.ts";
 import { notificationsOperationsCommand } from "./src/commands/operations/notifications.ts";
 import { ocrOperationsCommand } from "./src/commands/operations/ocr.ts";
@@ -51,6 +52,7 @@ await new Command()
       .command("create", createOperationsCommand)
       .command("delete", deleteOperationsCommand)
       .command("fetch", fetchOperationsCommand)
+      .command("installments", createInstallmentsCommand)
       .command("move", moveOperationCommand)
       .command("notifications", notificationsOperationsCommand)
       .command("ocr", ocrOperationsCommand)
