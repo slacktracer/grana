@@ -1,3 +1,4 @@
+import { formatCents } from "./format.ts";
 import type { Notification } from "./notifications.ts";
 import { stripDiacritics } from "./notifications.ts";
 
@@ -119,6 +120,54 @@ export const findDuplicate = (
 
     return wallClockDays({ a: wall, b: notification.at }) <= 1;
   });
+
+// A notification can carry an estimate (a foreign charge billed later at
+// another rate: DeepSeek 122,62 billed 127,78), so an op of a near amount within
+// a day is flagged for review rather than dropped as a duplicate.
+const nearAmountShare = 0.1;
+
+export const findNearDuplicate = (
+  {
+    notification,
+    reference,
+  }: { notification: Notification; reference: ReferenceOperation[] },
+): ReferenceOperation | undefined =>
+  reference.find((operation) => {
+    if (
+      operation.amount === notification.amount ||
+      Math.sign(operation.amount) !== Math.sign(notification.amount)
+    ) {
+      return false;
+    }
+
+    const gap = Math.abs(operation.amount - notification.amount);
+
+    if (gap > Math.abs(notification.amount) * nearAmountShare) {
+      return false;
+    }
+
+    const wall = toWallClock({
+      at: operation.at,
+      timezone: operation.atTimezone,
+    });
+
+    return wallClockDays({ a: wall, b: notification.at }) <= 1;
+  });
+
+export const describeNearDuplicate = (
+  { operation }: { operation: ReferenceOperation },
+): string => {
+  const wall = toWallClock({
+    at: operation.at,
+    timezone: operation.atTimezone,
+  });
+
+  const category = referenceCategory({ operation });
+
+  return `maybe recorded: ${formatCents(operation.amount)} on ${
+    wall.slice(0, 10)
+  }${category ? ` in ${category}` : ""}`;
+};
 
 export const findInstallment = (
   {
@@ -251,6 +300,12 @@ export const classifyNotification = (
   if (!rule && !fixedMatch && !installment) flags.push("unmapped merchant");
 
   if (rule?.review) flags.push(rule.review);
+
+  const nearDuplicate = findNearDuplicate({ notification, reference });
+
+  if (nearDuplicate) {
+    flags.push(describeNearDuplicate({ operation: nearDuplicate }));
+  }
 
   if (installment) {
     flags.push(`installment ${installment.current + 1}/${installment.total}`);

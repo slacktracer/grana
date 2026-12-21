@@ -126,6 +126,10 @@ export const parseBlock = (
 
   if (/boleto/i.test(body)) return { warning: `${at}: boleto, not an op` };
 
+  if (/n[aã]o foi autorizada/i.test(body)) {
+    return { warning: `${at}: declined, not an op` };
+  }
+
   const cardFinal = parseCardFinal({ body });
 
   if (/compra no cr[eé]dito/i.test(body)) {
@@ -304,3 +308,132 @@ export const readNotifications = (
       recipient: rest.join("\t").trim(),
     }];
   });
+
+// The phone app "Notification Log" exports each notification as its text
+// followed by a timestamp line, e.g. "18 Dec 2026 22:05:59". English and
+// Portuguese month abbreviations are both read, in case the phone's language
+// changes.
+export type LogBlock = Block & { stamp: string };
+
+const logMonths: Record<string, string> = {
+  abr: "04",
+  ago: "08",
+  apr: "04",
+  aug: "08",
+  dec: "12",
+  dez: "12",
+  feb: "02",
+  fev: "02",
+  jan: "01",
+  jul: "07",
+  jun: "06",
+  mai: "05",
+  mar: "03",
+  may: "05",
+  nov: "11",
+  oct: "10",
+  out: "10",
+  sep: "09",
+  set: "09",
+};
+
+const logTimestamp =
+  /^(\d{1,2})\s+([a-z]{3})\.?\s+(\d{4})\s+(\d{1,2}):(\d{2}):(\d{2})$/i;
+
+// Lines that are not part of any notification: the app-name header the export
+// puts at the top.
+const logNoise = ["inter"];
+
+export const parseLogTimestamp = (
+  { line }: { line: string },
+): { at: string; stamp: string } | undefined => {
+  const match = line.trim().match(logTimestamp);
+
+  if (!match) {
+    return undefined;
+  }
+
+  const [, day, monthName, year, hour, minute, second] = match;
+
+  const month = logMonths[monthName.toLowerCase()];
+
+  if (!month) {
+    return undefined;
+  }
+
+  const at = `${year}-${month}-${day.padStart(2, "0")}T${
+    hour.padStart(2, "0")
+  }:${minute}`;
+
+  return { at, stamp: `${at}:${second}` };
+};
+
+export const splitLogBlocks = (
+  { lines }: { lines: string[] },
+): LogBlock[] => {
+  const blocks: LogBlock[] = [];
+
+  let pending: string[] = [];
+
+  for (const line of lines) {
+    const timestamp = parseLogTimestamp({ line });
+
+    if (timestamp) {
+      blocks.push({
+        ...timestamp,
+        body: collapse({ value: pending.join(" ") }),
+      });
+
+      pending = [];
+
+      continue;
+    }
+
+    const trimmed = line.trim();
+
+    if (!trimmed || logNoise.includes(trimmed.toLowerCase())) {
+      continue;
+    }
+
+    pending.push(trimmed);
+  }
+
+  return blocks;
+};
+
+export const parseNotificationLog = (
+  { text }: { text: string },
+): ParseNotificationsResult => {
+  const notifications: Notification[] = [];
+
+  const warnings: string[] = [];
+
+  const seen = new Set<string>();
+
+  for (const block of splitLogBlocks({ lines: text.split("\n") })) {
+    const key = `${block.stamp}|${block.body}`;
+
+    // A timestamp with no text is the app's group summary, not a notification;
+    // the same stamp and text twice is an overlap between two exports.
+    if (!block.body || seen.has(key)) {
+      continue;
+    }
+
+    seen.add(key);
+
+    const { notification, warning } = parseBlock(block);
+
+    if (notification) {
+      notifications.push(notification);
+    }
+
+    if (warning) {
+      warnings.push(warning);
+    }
+  }
+
+  return {
+    notifications: notifications.sort((a, b) => b.at.localeCompare(a.at)),
+    warnings,
+  };
+};

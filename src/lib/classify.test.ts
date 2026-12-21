@@ -6,6 +6,7 @@ import {
   classifyNotifications,
   findDuplicate,
   findInstallment,
+  findNearDuplicate,
   findRule,
   normalizeText,
   toWallClock,
@@ -103,6 +104,41 @@ Deno.test("findDuplicate matches the same amount within a day", () => {
   assertEquals(
     findDuplicate({
       notification: { ...dodaNovember, at: "2026-11-09T19:47" },
+      reference,
+    }),
+    undefined,
+  );
+});
+
+Deno.test("findNearDuplicate finds a near amount within a day only", () => {
+  assertEquals(
+    findNearDuplicate({
+      notification: { ...dodaNovember, amount: -4200 },
+      reference,
+    })?.comments,
+    "Doda.",
+  );
+
+  assertEquals(
+    findNearDuplicate({ notification: dodaNovember, reference }),
+    undefined,
+  );
+
+  assertEquals(
+    findNearDuplicate({
+      notification: { ...dodaNovember, amount: -6000 },
+      reference,
+    }),
+    undefined,
+  );
+
+  assertEquals(
+    findNearDuplicate({
+      notification: {
+        ...dodaNovember,
+        amount: -4200,
+        at: "2026-11-09T19:47",
+      },
       reference,
     }),
     undefined,

@@ -2,7 +2,8 @@
 
 A Deno CLI to interact with the Denarii API. Supports login, interactive
 management of transfers, operations, groups, and categories, and a pipeline for
-turning bank notification screenshots into operations.
+turning bank notifications (a Notification Log export, or screenshots) into
+operations.
 
 ## Requirements
 
@@ -169,7 +170,36 @@ Fields:
 
 ---
 
+### Read a Notification Log export into notifications
+
+```bash
+deno task operations notifications ~/Downloads/NotificationLog.txt
+deno task operations notifications old-export.txt new-export.txt -o notifications.txt
+```
+
+The main way in. The phone app "Notification Log" exports the Inter
+notifications as text: each one is its text followed by a timestamp line
+(`18 Dec 2026 22:05:59`; English or Portuguese month abbreviations). This reads
+one or more exports and writes `notifications.txt` in the format described
+below, ready for `operations prepare`. Options:
+
+- `-o`, `--out <file>` — output path, defaults to `notifications.txt`
+
+It reads the same notifications as the OCR path (credit with the card final,
+debit, `Pix enviado`, `Pix recebido`) and also:
+
+- a declined purchase (`Saldo insuficiente … não foi autorizada`) is not an op:
+  it is skipped with a `declined` warning
+- a timestamp with no text (the app's group summary) and the `Inter` header line
+  are ignored
+- overlapping exports are fine: a notification is kept once, while two real
+  purchases in the same minute (different seconds) are both kept
+
+---
+
 ### OCR screenshots into notifications
+
+The fallback for screenshots, when there is no export.
 
 ```bash
 deno task operations ocr                       # uses ~/source/grana-images
@@ -253,7 +283,12 @@ What it decides, in order:
    `accounts.cash` for debit and Pix
 4. **Which category and comment?** the first matching rule, else a `fixed`
    entry, else `defaultCategory` with the merchant as the comment
-5. **Worth a second look?** unresolved merchants, `review` hints on a rule, and
+5. **Maybe recorded already?** an operation within one day whose amount is
+   within 10% (same sign) is not dropped but flagged
+   `maybe recorded: <amount> on <date> in <category>` — a foreign charge's
+   notification is an estimate and the op usually carries the billed amount
+   (DeepSeek 122,62 notified, 127,78 billed)
+6. **Worth a second look?** unresolved merchants, `review` hints on a rule, and
    an unmapped card final are listed as flags at the end
 
 It also reports `fixed` entries that never appeared in the notifications for a
