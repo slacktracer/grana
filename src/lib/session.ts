@@ -14,6 +14,7 @@ export interface Config {
     toAccount: string;
     toDate: DateParts;
   };
+  username?: string;
 }
 
 export interface Session {

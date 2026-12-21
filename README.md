@@ -12,6 +12,8 @@ turning bank notification screenshots into operations.
   `sudo zypper install tesseract-ocr tesseract-ocr-traineddata-eng` (add
   `tesseract-ocr-traineddata-por` for Portuguese text, which the Inter
   notifications are)
+- `secret-tool` (optional, from libsecret: `sudo zypper install secret-tool`) to
+  keep the password in the desktop keyring — see [Session](#session)
 
 ## Setup
 
@@ -40,12 +42,14 @@ You will be prompted for:
 
 - **Server URL** — prefilled with the last URL you used (or
   `http://localhost:2099` on first run); press Enter to keep it
-- **Username**
+- **Username** — prefilled with the last username you used
 - **Password**
 
-The server URL is saved to `~/.grana/config.json` and the session to
-`~/.grana/session.json`. You only need to log in once; subsequent commands reuse
-the saved session.
+and then asked whether to **save the password in the keyring** (default yes).
+
+The server URL and username are saved to `~/.grana/config.json` and the session
+to `~/.grana/session.json`; the password is never written to a file. You only
+need to log in once; subsequent commands reuse the saved session.
 
 ---
 
@@ -196,8 +200,8 @@ listed by name, so a stray photo in the folder is obvious.
 The OCR fixture is fourteen real screenshots in
 [`docs/images`](docs/README.md#images) (local only, git-ignored — drop them in
 as `s01`…`s14`): with them in place that folder must produce 40 notifications.
-Working notes (taxonomy, regroup, Aluguel, venues, cleanup, reconcile plan) are in
-the vault: `~/source/mindscape/ongoing/grana/`.
+Working notes (taxonomy, regroup, Aluguel, venues, cleanup, reconcile plan) are
+in the vault: `~/source/mindscape/ongoing/grana/`.
 
 `at` is local wall-clock time, `kind` is `credit`, `debit`, `pixIn` or `pixOut`,
 `amount` is signed cents (`pixIn` positive), and `cardFinal` is the last four
@@ -517,10 +521,30 @@ The file is plain JSON and hand-editable:
 The session cookie is stored at `~/.grana/session.json`. If your session expires
 or you want to switch servers, just run `login` again.
 
-Commands also recover on their own: on a `401` they prompt for your username and
-password once, save the new session, and retry. That retry happens once for the
-initial fetch and once for the per-operation loop, so a command does not abort
-half way through a list just because the session expired.
+Commands also recover on their own: on a `401` they log in again, save the new
+session, and retry. If a password for the saved username is in the keyring they
+use it without asking; otherwise (nothing stored, keyring locked, `secret-tool`
+missing, or the stored password rejected) they prompt for the username and
+password. That retry happens once for the initial fetch and once for the
+per-operation loop, so a command does not abort half way through a list just
+because the session expired.
+
+### Password in the keyring
+
+The password is kept in the Secret Service keyring (GNOME Keyring, KWallet)
+through `secret-tool`, under the attributes `service grana` and
+`username <name>`. `grana login` offers to store it; to manage it by hand:
+
+```bash
+secret-tool store --label=grana service grana username <name>  # asks for it
+secret-tool lookup service grana username <name>                # prints it
+secret-tool clear service grana username <name>                 # removes it
+```
+
+The keyring unlocks with the desktop session, so over SSH or before logging in
+to the desktop the lookup fails and grana falls back to the prompts. The binary
+and the `deno task` entries are allowed to run `secret-tool` and nothing else
+besides `tesseract`.
 
 ## Notes
 

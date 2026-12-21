@@ -23,7 +23,7 @@ export const loginCommand = new Command()
     await saveConfig({ ...savedConfig, baseUrl });
 
     try {
-      await reLogin();
+      await reLogin({ offerToSave: true });
       p.outro("Session saved. You're ready to go.");
     } catch (err) {
       p.outro((err as Error).message);
