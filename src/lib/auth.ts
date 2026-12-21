@@ -3,17 +3,12 @@ import * as p from "@clack/prompts";
 import { apiLogin } from "./api.ts";
 import { lookupPassword, storePassword } from "./keyring.ts";
 import { exitIfCancelled } from "./prompts.ts";
-import type { Config } from "./session.ts";
 import { loadConfig, saveConfig, saveSession } from "./session.ts";
 
 const loginWithKeyring = async (
-  { config }: { config: Config },
+  { baseUrl, username }: { baseUrl: string; username: string },
 ): Promise<boolean> => {
-  if (!config.username) {
-    return false;
-  }
-
-  const password = await lookupPassword({ username: config.username });
+  const password = await lookupPassword({ username });
 
   if (!password) {
     return false;
@@ -22,13 +17,13 @@ const loginWithKeyring = async (
   const spinner = p.spinner();
 
   spinner.start(
-    `Logging in as ${config.username} with the keyring password...`,
+    `Logging in as ${username} with the keyring password...`,
   );
 
   try {
     const { cookie } = await apiLogin(
-      config.baseUrl,
-      config.username,
+      baseUrl,
+      username,
       password,
     );
 
@@ -76,13 +71,30 @@ export const reLogin = async (
     throw new Error("No server URL saved. Run: grana login");
   }
 
-  if (!offerToSave && await loginWithKeyring({ config })) {
+  // The automatic re-login tries the saved username first; `grana login` asks
+  // for it. Either way the password is only asked for when the keyring has
+  // none for that username (or it was rejected).
+  const triedUsername = offerToSave ? undefined : config.username;
+
+  if (
+    triedUsername &&
+    await loginWithKeyring({ baseUrl: config.baseUrl, username: triedUsername })
+  ) {
     return;
   }
 
   const username = exitIfCancelled(
     await p.text({ initialValue: config.username ?? "", message: "Username" }),
   );
+
+  if (
+    username !== triedUsername &&
+    await loginWithKeyring({ baseUrl: config.baseUrl, username })
+  ) {
+    await saveConfig({ ...config, username });
+
+    return;
+  }
 
   const password = exitIfCancelled(await p.password({ message: "Password" }));
 

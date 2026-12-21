@@ -43,9 +43,11 @@ You will be prompted for:
 - **Server URL** — prefilled with the last URL you used (or
   `http://localhost:2099` on first run); press Enter to keep it
 - **Username** — prefilled with the last username you used
-- **Password**
+- **Password** — only when the keyring has none for that username (or it was
+  rejected); with one stored, login uses it and asks nothing more
 
-and then asked whether to **save the password in the keyring** (default yes).
+After a typed password you are asked whether to **save it in the keyring**
+(default yes).
 
 The server URL and username are saved to `~/.grana/config.json` and the session
 to `~/.grana/session.json`; the password is never written to a file. You only
@@ -523,11 +525,11 @@ or you want to switch servers, just run `login` again.
 
 Commands also recover on their own: on a `401` they log in again, save the new
 session, and retry. If a password for the saved username is in the keyring they
-use it without asking; otherwise (nothing stored, keyring locked, `secret-tool`
-missing, or the stored password rejected) they prompt for the username and
-password. That retry happens once for the initial fetch and once for the
-per-operation loop, so a command does not abort half way through a list just
-because the session expired.
+use it without asking; otherwise they prompt for the username, try the keyring
+for that name, and only then ask for the password (nothing stored, keyring
+locked, `secret-tool` missing, or the stored password rejected). That retry
+happens once for the initial fetch and once for the per-operation loop, so a
+command does not abort half way through a list just because the session expired.
 
 ### Password in the keyring
 
