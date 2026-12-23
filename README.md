@@ -56,6 +56,19 @@ need to log in once; subsequent commands reuse the saved session.
 
 ---
 
+### Show the balances
+
+```bash
+deno task balances
+```
+
+One row per account: the balance up to today, what is dated later (instalments)
+and the total. Accounts with nothing in them are hidden unless `--all` is
+passed. For a card, compare "up to today" with the open fatura and "total" with
+the limit in use.
+
+---
+
 ### Create a transfer
 
 ```bash
@@ -365,6 +378,37 @@ Nothing is sent by this command; review the CSV, then run `operations create`.
 - `skipKinds` — notification kinds that never become operations, e.g. `pixIn`.
   Money received back from a person is not an operation: the original outgoing
   operation is commented and deleted instead
+
+---
+
+### Reconcile an account with the bank
+
+```bash
+deno task operations reconcile -a "Unilos PF" --statement ./extrato.csv
+deno task operations reconcile -a "MasterCard Inter" --fatura ./fatura.txt --total 9200,44
+```
+
+Read-only: compares one account with what the bank says and reports the
+differences. Options:
+
+- `-a`, `--account <name>` — required, the Denarii account
+- `--statement <file>` — a statement CSV, Inter or CrediFiesc (told by its
+  header); its own running balance is checked first
+- `--fatura <file>` — the open fatura as text, copied from the Inter app; lines
+  above the first day have no date and are matched by amount only
+- `--total <reais>` — the balance the bank shows; for a fatura, its total
+- `--skip <text>` — ignore bank lines containing this text, repeatable
+
+Operations and transfers are paired with bank lines one to one, by exact amount,
+on Brasília days: the same day, then one day off. What is left is listed as:
+
+- **In the bank, not in Denarii** — probably missing
+- **In Denarii, not in the bank** (or not in the copied text)
+- **Same amount, another day** — up to 7 days off (31 on a fatura), to check
+- **Cancel each other out** — such as a Pix that was returned
+
+The last line compares the balances on the statement's last day (today for a
+fatura), so instalments dated later do not count.
 
 ---
 

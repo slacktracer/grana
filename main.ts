@@ -1,6 +1,7 @@
 import { Command } from "@cliffy/command";
 import { CompletionsCommand } from "@cliffy/command/completions";
 
+import { balancesCommand } from "./src/commands/balances.ts";
 import { billsStatusCommand } from "./src/commands/bills/status.ts";
 import { loginCommand } from "./src/commands/login.ts";
 import { createCategoryCommand } from "./src/commands/categories/create.ts";
@@ -15,6 +16,7 @@ import { moveOperationCommand } from "./src/commands/operations/move.ts";
 import { notificationsOperationsCommand } from "./src/commands/operations/notifications.ts";
 import { ocrOperationsCommand } from "./src/commands/operations/ocr.ts";
 import { prepareOperationsCommand } from "./src/commands/operations/prepare.ts";
+import { reconcileOperationsCommand } from "./src/commands/operations/reconcile.ts";
 import { updateOperationsCommand } from "./src/commands/operations/update.ts";
 import { createTransferCommand } from "./src/commands/transfers/create.ts";
 import { updateTransferCommand } from "./src/commands/transfers/update.ts";
@@ -25,6 +27,7 @@ await new Command()
   .description("CLI to interact with the Denarii API.")
   .command("completions", new CompletionsCommand())
   .command("login", loginCommand)
+  .command("balances", balancesCommand)
   .command(
     "bills",
     new Command()
@@ -57,6 +60,7 @@ await new Command()
       .command("notifications", notificationsOperationsCommand)
       .command("ocr", ocrOperationsCommand)
       .command("prepare", prepareOperationsCommand)
+      .command("reconcile", reconcileOperationsCommand)
       .command("update", updateOperationsCommand),
   )
   .command(

@@ -210,6 +210,16 @@ export const updateCategory = ({
     method: "PATCH",
   });
 
+export type AccountBalance = {
+  accountID: string;
+  name: string;
+  total: number;
+};
+
+/** Every account's total, operations dated in the future included. */
+export const getBalances = (): Promise<AccountBalance[]> =>
+  apiFetch("/balances");
+
 export function getAccounts(): Promise<Account[]> {
   return apiFetch("/accounts");
 }

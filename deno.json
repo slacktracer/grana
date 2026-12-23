@@ -6,6 +6,7 @@
     "@std/path": "jsr:@std/path@^1.0.0"
   },
   "tasks": {
+    "balances": "deno run --allow-net --allow-env --allow-read --allow-write --allow-run=secret-tool main.ts balances",
     "bills": "deno run --allow-net --allow-env --allow-read --allow-write --allow-run=secret-tool main.ts bills",
     "build": "deno task compile && deno task install",
     "categories": "deno run --allow-net --allow-env --allow-read --allow-write --allow-run=secret-tool main.ts categories",
